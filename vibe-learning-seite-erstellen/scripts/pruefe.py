@@ -12,10 +12,10 @@ TYPEN = {
     "freitext": ["felder", "antworten"], "chat": ["nachrichten"], "buchungssatz": ["konten", "soll", "haben"], "kombi": ["teile"],
     "tabelle": ["spalten", "zeilen"], "wahrheit": ["spalten", "zeilen"],
     "reihenfolge": ["karten"], "offen": ["muster"], "markieren": ["text"], "verbessern": ["text"], "beschriften": ["bild", "punkte"],
-    "bloecke": ["bloecke"], "karteikarten": ["karten"], "kreuzwort": ["woerter"],
+    "bloecke": ["bloecke"], "karteikarten": ["karten"], "kreuzwort": ["woerter"], "bereich": ["spalten", "zeilen"],
 }
 # Experimentell: Format kann sich noch ändern
-EXPERIMENTELL = ("reihenfolge", "offen", "markieren", "beschriften", "bloecke", "karteikarten")
+EXPERIMENTELL = ("reihenfolge", "offen", "markieren", "beschriften", "bloecke", "karteikarten", "bereich")
 # Felder, die als reiner Text angezeigt werden (kein HTML): dürfen „<p>“ enthalten
 ROH = {"markieren": ["text"], "verbessern": ["text"], "bloecke": ["bloecke", "loesung", "loesungen", "start"],
        "beschriften": ["bild", "punkte", "extra", "alt"]}
@@ -193,6 +193,21 @@ def aufgabe(a, wo, f):
                         felder += 1
         if not felder:
             f.append(f"{wo}: keine Eingabefelder ({{\"l\": Lösung}}) in der Tabelle")
+    if typ == "bereich" and isinstance(a.get("spalten"), list) and isinstance(a.get("zeilen"), list):
+        soll = 0
+        for i, r in enumerate(a["zeilen"]):
+            if not isinstance(r, list) or len(r) != len(a["spalten"]):
+                f.append(f"{wo}, Zeile {i + 1}: braucht genau {len(a['spalten'])} Zellen (wie „spalten“)")
+                continue
+            for j, c in enumerate(r):
+                if isinstance(c, dict):
+                    m = c.get("m")
+                    if not (m is True or m == "egal"):
+                        f.append(f"{wo}, Zeile {i + 1}, Spalte {j + 1}: Zelle zum Markieren braucht „m“ (true oder \"egal\")")
+                    elif m is True:
+                        soll += 1
+        if not soll:
+            f.append(f"{wo}: keine Zelle zum Markieren ({{\"m\": true}}) in der Tabelle")
     if typ == "wahrheit" and isinstance(a.get("spalten"), list) and isinstance(a.get("zeilen"), list):
         felder = 0
         for i, r in enumerate(a["zeilen"]):

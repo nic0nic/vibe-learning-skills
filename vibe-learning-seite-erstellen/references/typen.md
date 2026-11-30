@@ -147,6 +147,12 @@ Format und Bedienung dieser Typen können sich noch ändern – der Lehrkraft da
 {"typ": "markieren", "frage": "Markiere alle Aufwandskonten.", "text": "Auf dem Tisch liegen Belege zu [[AWR]], BK, [[AWF]], UEFE und [[AWB]]."}
 ```
 
+## bereich – Zellen einer Tabelle markieren (wie in Excel)
+`spalten`, `zeilen` wie bei `tabelle`. Zelle `{"m": true}` = muss markiert werden, `{"m": "egal"}` = darf markiert werden (kein Fehler), dazu optional `v` (angezeigter Wert); Text oder Zahl = darf nicht markiert werden. `einheit`, `h`. Die Schüler ziehen über Zellen (Rechteck), klicken einzelne Zellen oder einen Spaltenkopf (ganze Spalte) an.
+```json
+{"typ": "bereich", "frage": "Welche Werte bleiben beim Abzahlungsdarlehen gleich?", "einheit": "€", "spalten": ["Jahr", "Zinsen", "Tilgung"], "zeilen": [["1", 1200, {"m": true, "v": 10000}], ["2", 800, {"m": true, "v": 10000}]]}
+```
+
 ## beschriften – Begriffe auf ein Bild ziehen
 `bild`: eingebettet als `data:image/png|jpeg|gif|webp|svg+xml;base64,…` (höchstens 600 kB, zählt nicht zu den 150 kB; SVG mit `width` und `height`), `alt` (Bildbeschreibung), `punkte`: `[{"x": 25, "y": 40, "t": "Begriff"}]` (x, y in Prozent von links/oben), `extra` (Ablenker). Im Chat am einfachsten ein kleines SVG selbst zeichnen und mit base64 einbetten; im Editor lädt die Lehrkraft ein Bild hoch und klickt die Punkte an.
 
