@@ -58,6 +58,7 @@ window.KATALOG = {
             {id: 'fn',   stufen: 5, datei: 'funktionen_1_6.html', titel: 'SUMME, MIN, MAX …', text: 'SUMME, MITTELWERT, MIN, MAX, ANZAHL und ANZAHL2 – mit Erklärung, Übungen und Endlos-Modus.'},
             {id: 'wenn', stufen: 9, datei: 'wenn.html',       titel: 'WENN-Funktion',     text: 'Die WENN-Funktion üben – von Bausteinen bis zur eigenen Formel.'},
             {id: 'wbz', stufen: 6, datei: 'wenn-bezuege.html', titel: 'WENN mit $', text: 'WENN-Formeln auf ganze Spalten übertragen: Grenzwerte mit $ festhalten – Zellen in der Tabelle auswählen wie in Excel.'},
+            {id: 'wennv', stufen: ['Übung'], datei: 'wenn-verschachtelt.html', titel: 'WENN verschachtelt', text: 'Mehrere WENN-Funktionen ineinander: mit farbigen Struktogrammen erarbeiten, Blöcke ineinander schieben, später frei schreiben – mit Übung und zwei Endlos-Modi (einfach und mehrfach verschachtelt).'},
             {id: 'uo',   stufen: 9, datei: 'und-oder.html',   titel: 'UND / ODER',        text: 'Bedingungen verknüpfen – mit Erarbeitung, Übungen und Endlos-Modus.'},
             {id: 'uobz', stufen: 6, datei: 'und-oder-bezuege.html', titel: 'UND / ODER mit $', text: 'WENN mit UND/ODER auf ganze Spalten übertragen: Grenzwerte mit $ festhalten – Zellen in der Tabelle auswählen wie in Excel.'},
             {id: 'bz',   stufen: 6, datei: 'bezuege.html',    titel: 'Zellbezüge $',      text: 'Relative und absolute Bezüge: Formeln übertragen und $-Zeichen richtig setzen.'}
@@ -121,6 +122,10 @@ window.KATALOG = {
         },
         {id: '9II', titel: 'Jahrgangsstufe 9', kurz: '9', text: 'BWR, Jahrgangsstufe 9 (Wahlpflichtfächergruppe II).',
           bereiche: [
+            {id: 'material', titel: 'Blätter', farbe: '#d8dee9', farbeHell: '#4c566a', auswertung: false, text: 'Arbeitsblätter, Übungen und Selbstlernhefte aus dem Unterricht mit Lösungen – zum Ansehen, Ausdrucken oder als PDF.',
+              tools: [
+                {id: 'sa1-blaetter', datei: 'schulaufgabe-1.html', titel: 'Schulaufgabe 1', text: 'Alle Blätter zu Unternehmensführung und Finanzierung nach den Themen des Lernplans, jeweils mit Lösung.'}
+              ]},
             {id: 'unternehmensfuehrung', titel: 'Unternehmensführung', farbe: '#81a1c1', farbeHell: '#4f73a3', text: 'Übungen zur Unternehmensführung.', tools: []},
             {id: 'anlagen', titel: 'Anlagen', farbe: '#a3be8c', farbeHell: '#5e8a45', text: 'Übungen zu Anlagen.', tools: []},
             {id: 'finanzierung', titel: 'Finanzierung', farbe: '#ebcb8b', farbeHell: '#8a6d1f', text: 'Übungen zur Finanzierung.',
