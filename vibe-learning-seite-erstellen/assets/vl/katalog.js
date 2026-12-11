@@ -67,7 +67,9 @@ window.KATALOG = {
         {id: 'python',      titel: 'Python', farbe: '#b48ead', farbeHell: '#8a5f84', text: 'Programmieren mit Python.',
           tools: [
             {id: 'py', datei: 'editor.html', titel: 'Python-Editor', text: 'Python direkt im Browser schreiben und ausführen – mit Terminal, Variablen-Kommode und Schritt für Schritt. Mit dem Schalter „Blöcke“ auch zum Programmieren mit Blöcken (ab Jgst. 7).'},
+            {id: 'pyvar', stufen: 3, datei: 'variablen.html', titel: 'Ausgabe, Variablen, Eingabe', text: 'print, Variablen und input: 10 Aufgaben bis zum Tauschen zweier Variablen, mit Erklärung und automatischer Prüfung.'},
             {id: 'pyif', stufen: 3, datei: 'bedingungen.html', titel: 'Bedingte Anweisung', text: 'if, elif und else: 10 Aufgaben mit Erklärung und automatischer Prüfung.'},
+            {id: 'pyrobo', stufen: ['Reihenfolge', 'Sequenz', 'if', 'Endlosschleife (vorgegeben)', 'while True', 'while mit Bedingung', 'Funktionen', 'for'], datei: 'roboter.html', titel: 'Roboter-Garten (Prototyp)', text: 'Einen Gartenroboter mit Python steuern: Rätsel von der Sequenz über if und Schleifen bis zu Funktionen.'},
             {id: 'pyfehler', datei: 'fehlersuche.html', titel: 'Fehlersuche', text: 'Syntax-, Laufzeit- und Logikfehler finden und verbessern: In einer Zeile steckt ein Fehler – endlos neue Aufgaben.'}
           ]
         },
@@ -105,7 +107,8 @@ window.KATALOG = {
             {id: 'pystrukto', gruppe: 'Struktogramm', datei: 'python-struktogramm.html', titel: 'Python → Struktogramm', text: 'Python-Code eingeben, das Struktogramm entsteht sofort daneben – zum Export oder zum Weiterbearbeiten im Editor.'},
             {id: 'uebung-erstellen', gruppe: 'Übungen', datei: 'uebung-erstellen.html', titel: 'Übung erstellen', text: 'Eigene Übungen im Baukasten zusammenstellen, testen und als Datei oder als Lernpaket für ByCS herunterladen.'},
             {id: 'demo-typen', gruppe: 'Übungen', datei: 'demo-aufgabentypen.html', titel: 'Demo Aufgabentypen', text: 'Alle Aufgabentypen zum Ausprobieren – jede Seite zeigt einen Typ und erklärt, wie man ihn erstellt.'},
-            {id: 'mdblatt', gruppe: 'Arbeitsblätter', datei: 'md-arbeitsblatt.html', titel: 'Markdown → Arbeitsblatt', text: 'Markdown mit Blöcken wie [!AUFTRAG] oder [!ALLTAG] wird ein A4-Arbeitsblatt im Heft-Layout, mit Lehrkraftfassung, Lösungsblättern und Block-Editor.'}
+            {id: 'mdblatt', gruppe: 'Arbeitsblätter', datei: 'md-arbeitsblatt.html', titel: 'Markdown → Arbeitsblatt', text: 'Markdown mit Blöcken wie [!AUFTRAG] oder [!ALLTAG] wird ein A4-Arbeitsblatt im Heft-Layout, mit Lehrkraftfassung, Lösungsblättern und Block-Editor.'},
+            {id: 'abschrift', gruppe: 'Arbeitsblätter', datei: 'abschrift.html', titel: 'Abschrift-Vorlage', text: 'Text eingeben, fertig ist die Vorlage zum Zehnfingerschreiben: Courier New, gleich lange Zeilen, Anschläge nach BSLS und Zeilennummern am Rand, Übungsabschnitte, Logo und Fußzeile. Als PDF, HTML oder JSON, mit Import und Prompt-Generator.'}
           ]
         }
       ]
@@ -114,6 +117,11 @@ window.KATALOG = {
       stufen: [
         {id: '7II', titel: 'Jahrgangsstufe 7', kurz: '7', text: 'BWR, Jahrgangsstufe 7 (Wahlpflichtfächergruppe II).',
           bereiche: [
+            {id: 'unternehmen', titel: 'Unternehmen', farbe: '#a3be8c', farbeHell: '#5e8a45', text: 'Unternehmen erkunden: Arten von Unternehmen, Wirtschaftssektoren, Funktionsbereiche und Unternehmensziele am Modellunternehmen AK-Bikes.',
+              tools: [
+                {id: 'akbikes', datei: 'ak-bikes-kennenlernen.html', titel: 'AK-Bikes kennenlernen', text: 'Betriebserkundung auf der Website von AK-Bikes: Steckbrief, Team, Funktionsbereiche, Art des Unternehmens und Unternehmensziele.'},
+                {id: 'akbikes-loibl', datei: 'ak-bikes-kennenlernen-loibl.html', titel: 'AK-Bikes kennenlernen (Loibl)', text: 'Die Betriebserkundung in der Originalfassung von Loibl: Brief, Arbeitsaufträge, sieben Stationen und Urkunde. Fortschritt nur auf diesem Gerät.'}
+              ]},
             {id: 'aufwand-ertrag', titel: 'Aufwendungen und Erträge', farbe: '#88c0d0', farbeHell: '#3b7f8c', text: 'Aufwands- und Ertragskonten: Einkauf und Verkauf buchen.',
               tools: [
                 {id: 'chat-uefe', datei: 'lernchat-verkauf-eigener-erzeugnisse.html', titel: 'Lern-Chat: Verkauf eigener Erzeugnisse', text: 'Im Chat Schritt für Schritt den Buchungssatz für einen Verkauf erarbeiten: BK an UEFE, UST.'}
@@ -144,6 +152,10 @@ window.KATALOG = {
         },
         {id: 'gesamt', titel: 'Gesamt', kurz: 'Gesamt', text: 'BWR über alle Jahrgangsstufen: Rechenverfahren, die immer wieder gebraucht werden.',
           bereiche: [
+            {id: 'nachschlagen', titel: 'Nachschlagen', farbe: '#d8dee9', farbeHell: '#4c566a', auswertung: false, text: 'Übersichten zum Nachschlagen, die du in jeder Jahrgangsstufe brauchst.',
+              tools: [
+                {id: 'operatoren', datei: 'operatoren.html', titel: 'Operatoren', text: 'Was will die Aufgabe von dir? Alle Operatoren nach Anforderungsbereich: was du tust, wie ausführlich und wofür es Punkte gibt – mit Beispielen aus den Abschlussprüfungen.'}
+              ]},
             {id: 'kalkulation', titel: 'Kalkulation', farbe: '#8fbcbb', farbeHell: '#3d7a78', text: 'Kalkulationsschemata erklären und üben.',
               tools: [
                 {id: 'kalk', datei: 'kalkulationen.html', titel: 'Kalkulationen', text: 'Einkaufs- und Verkaufskalkulation, jeweils vorwärts, rückwärts und als Differenzkalkulation: Schemata erklärt und nach den Korrekturregeln geübt – mit Endlos-Modus, in dem du die Kalkulationen auswählst.'}
