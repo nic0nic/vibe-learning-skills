@@ -10,7 +10,7 @@
  * groß sind (±1) und möglichst wenige Schüler mehrfach zusammen in einer Gruppe landen.
  *
  *   --einzelseiten    nur jede Seite einmal ausgeben (zur Durchsicht), dazu die Lösungen
- *   -n 28             Anzahl Schülerblätter (Standard 35)
+ *   -n 28             Anzahl Schülerblätter (Standard 36)
  *   --a5              Druck direkt auf A5, doppelseitig, ohne Umsortierung
  *   --lange-kante     für Drucker, die an der langen Kante wenden
  *   --nummer          „Blatt k“ klein unter jede Seite
@@ -84,7 +84,7 @@ function findeSkill(pfad) {
 const CSS = '<style>.gruppe{order:2;flex:none;align-self:flex-start;border:1.5pt solid #000;padding:.5mm 3mm;font-weight:bold;font-size:11pt;margin-left:4mm}.page>.gruppe{position:absolute;top:8mm;right:9mm;background:#fff}.blattnr{position:absolute;right:9mm;bottom:1.8mm;font-size:6.5pt;color:#777}</style>';
 
 async function main(v) {
-  const o = {n: 35, ordner: 'einzelseiten'}, rest = [];
+  const o = {n: 36, ordner: 'einzelseiten'}, rest = [];
   for (let i = 0; i < v.length; i++) {
     const a = v[i], w = () => { if (v[i + 1] === undefined) throw new Error(a + ' braucht einen Wert.'); return v[++i]; };
     if (a === '-n' || a === '--anzahl') { o.n = +w(); if (!Number.isInteger(o.n) || o.n < 1) throw new Error('-n braucht eine ganze Zahl ab 1.'); }

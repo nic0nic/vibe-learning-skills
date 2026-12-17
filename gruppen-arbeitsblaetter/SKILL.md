@@ -11,7 +11,7 @@ Jeder Schüler bekommt ein Blatt mit ein bis vier A5-Seiten. Jede Seite gehört 
 
 ## Ablauf
 
-1. **Klären**, nur falls nicht aus dem Chat ersichtlich: Wie viele Gruppierungen (= Seiten) gibt es und wie viele Gruppen je Seite? Schülerzahl: Standard 35, genügt für alle kleineren Klassen.
+1. **Klären**, nur falls nicht aus dem Chat ersichtlich: Wie viele Gruppierungen (= Seiten) gibt es und wie viele Gruppen je Seite? Nach der Schülerzahl nicht fragen: Es werden immer **36 Blätter** erzeugt. Die Datei ist so für jede Klasse und in anderen Jahren verwendbar, die Lehrkraft stellt am Drucker nur die Zahl der Seiten ein (Tabelle unter „Druck“). `-n` nur, wenn im Chat eine andere Zahl verlangt wird.
 2. **Einzelseiten schreiben:** `<Name>/einzelseiten/`, eine `.md` je Gruppe. Die Art des Präfixes bestimmt die Seite:
 
    | Seite | Präfix | Beispiel |
@@ -22,7 +22,7 @@ Jeder Schüler bekommt ein Blatt mit ein bis vier A5-Seiten. Jede Seite gehört 
    | 4 | binär, mindestens 3 Stellen | `001_…`, `010_…` |
 
 3. **Durchsicht:** `node <skill>/scripts/gruppen.js <Name> --einzelseiten` erzeugt jede Seite einmal und die Lösungen. PDF als Bild ansehen und der Lehrkraft zeigen.
-4. **Nach Zustimmung:** `node <skill>/scripts/gruppen.js <Name>` → `pdf/<Name>_gesamt_35.pdf`, fertig angeordnet zum Drucken. Bricht ab, wenn eine Einzelseite nicht auf eine A5-Seite passt; dann den Text kürzen.
+4. **Nach Zustimmung:** `node <skill>/scripts/gruppen.js <Name>` → `pdf/<Name>_gesamt_36.pdf`, fertig angeordnet zum Drucken. Bricht ab, wenn eine Einzelseite nicht auf eine A5-Seite passt; dann den Text kürzen.
 5. Druckhinweise und Gruppengrößen aus der Ausgabe weitergeben. Vor dem Klassensatz einen **Probedruck von 2 Blättern** empfehlen. Passen die Rückseiten nicht, mit `--lange-kante` neu erzeugen.
 
 ## Gestaltung der Einzelseiten
@@ -65,4 +65,4 @@ Das Skript wählt nach der Seitenzahl je Schüler. Immer „Tatsächliche Größ
 
 ## Optionen
 
-`-n 28` (Anzahl Blätter), `--a5`, `--lange-kante`, `--nummer` („Blatt k“ klein unten), `--ordner NAME`, `--skill PFAD` (falls `html-arbeitsblatt` nicht gefunden wird).
+`-n 40` (andere Anzahl Blätter, Standard 36), `--a5`, `--lange-kante`, `--nummer` („Blatt k“ klein unten), `--ordner NAME`, `--skill PFAD` (falls `html-arbeitsblatt` nicht gefunden wird).
