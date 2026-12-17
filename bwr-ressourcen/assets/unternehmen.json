@@ -1,0 +1,587 @@
+{
+ "ak-bikes": {
+  "firma": "AK-Bikes",
+  "strasse": "Stamsrieder Weg 50",
+  "ort": "85049 Ingolstadt",
+  "inhaber": "Andrea Kästner",
+  "rolle": "Modellunternehmen",
+  "web": "ak-bikes.example",
+  "ustid": "DE 000 000 001",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1007 01",
+  "logo": "ak-bikes",
+  "waren": [
+   {
+    "name": "Mountainbike „Trail 29“",
+    "einheit": "Stück",
+    "preis": "890,00"
+   },
+   {
+    "name": "Mountainbike „Alpin Pro“",
+    "einheit": "Stück",
+    "preis": "1.650,00"
+   },
+   {
+    "name": "E-Bike „Volt Tour“",
+    "einheit": "Stück",
+    "preis": "2.390,00"
+   }
+  ],
+  "zusatz": "Andrea Kästner Mountainbikes e. Kfr.",
+  "info": "Herstellung von Mountainbikes in Ingolstadt, E-Bikes im Zweigwerk Nürnberg"
+ },
+ "saitgig": {
+  "firma": "Jakob Seite Saitgig e. K.",
+  "strasse": "Kupfergasse 9",
+  "ort": "93047 Regensburg",
+  "inhaber": "Jakob Seite",
+  "rolle": "Modellunternehmen",
+  "web": "saitgig.example",
+  "ustid": "DE 000 000 002",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1014 02",
+  "logo": "saitgig",
+  "waren": [
+   {
+    "name": "E-Gitarre „Riff One“",
+    "einheit": "Stück",
+    "preis": "640,00"
+   },
+   {
+    "name": "Akustikgitarre „Lagerfeuer“",
+    "einheit": "Stück",
+    "preis": "380,00"
+   },
+   {
+    "name": "E-Bass „Tiefgang“",
+    "einheit": "Stück",
+    "preis": "720,00"
+   }
+  ],
+  "info": "Herstellung von E-Gitarren, Akustikgitarren und E-Bässen"
+ },
+ "hofmann": {
+  "firma": "Zweirad Hofmann e. K.",
+  "strasse": "Donaustraße 22",
+  "ort": "93059 Regensburg",
+  "inhaber": "Max Hofmann",
+  "rolle": "Modellunternehmen (Förderunterricht)",
+  "web": "zweirad-hofmann.example",
+  "ustid": "DE 000 000 003",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1021 03",
+  "logo": "-",
+  "waren": [
+   {
+    "name": "Trekkingrad",
+    "einheit": "Stück",
+    "preis": "560,00"
+   }
+  ]
+ },
+ "rohrwerk": {
+  "firma": "Rohrwerk Altmühl GmbH",
+  "strasse": "Residenzweg 14",
+  "ort": "85072 Eichstätt",
+  "inhaber": "Petra Lindl",
+  "rolle": "Lieferer AK-Bikes (Rohstoffe, Fremdbauteile)",
+  "web": "rohrwerk-altmuehl.example",
+  "ustid": "DE 000 000 004",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1028 04",
+  "logo": "rohrwerk",
+  "waren": [
+   {
+    "name": "Aluminiumrohr 35 mm",
+    "einheit": "m",
+    "preis": "10,00"
+   },
+   {
+    "name": "Stahlrohr 28 mm",
+    "einheit": "m",
+    "preis": "6,50"
+   },
+   {
+    "name": "Aluminium-Fahrradrahmen",
+    "einheit": "Stück",
+    "preis": "85,00"
+   }
+  ]
+ },
+ "gripzone": {
+  "firma": "Gripzone Reifen KG",
+  "strasse": "Kugellagerring 8",
+  "ort": "97424 Schweinfurt",
+  "inhaber": "Emre Aydin",
+  "rolle": "Lieferer AK-Bikes (Fremdbauteile)",
+  "web": "gripzone.example",
+  "ustid": "DE 000 000 005",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1035 05",
+  "logo": "gripzone",
+  "waren": [
+   {
+    "name": "Fahrradreifen 29 Zoll",
+    "einheit": "Stück",
+    "preis": "18,00"
+   },
+   {
+    "name": "Fahrradschlauch 29 Zoll",
+    "einheit": "Stück",
+    "preis": "3,20"
+   },
+   {
+    "name": "Felge 29 Zoll",
+    "einheit": "Stück",
+    "preis": "24,50"
+   }
+  ]
+ },
+ "schaltwerk": {
+  "firma": "Schaltwerk Isartal GmbH",
+  "strasse": "Flutmuldenstraße 31",
+  "ort": "84034 Landshut",
+  "inhaber": "Sabine Oberhofer",
+  "rolle": "Lieferer AK-Bikes (Fremdbauteile)",
+  "web": "schaltwerk-isartal.example",
+  "ustid": "DE 000 000 006",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1042 06",
+  "logo": "schaltwerk",
+  "waren": [
+   {
+    "name": "Kettenschaltung 12-fach",
+    "einheit": "Satz",
+    "preis": "74,00"
+   },
+   {
+    "name": "Scheibenbremse hydraulisch",
+    "einheit": "Satz",
+    "preis": "46,00"
+   },
+   {
+    "name": "Fahrradkette",
+    "einheit": "Stück",
+    "preis": "11,50"
+   }
+  ]
+ },
+ "stromspeiche": {
+  "firma": "Stromspeiche Antriebe AG",
+  "strasse": "Schwabachtal 5",
+  "ort": "91052 Erlangen",
+  "inhaber": "Dr. Mira Hoffmann",
+  "rolle": "Lieferer AK-Bikes (Fremdbauteile E-Bikes)",
+  "web": "stromspeiche.example",
+  "ustid": "DE 000 000 007",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1049 07",
+  "logo": "stromspeiche",
+  "waren": [
+   {
+    "name": "E-Bike-Mittelmotor 250 W",
+    "einheit": "Stück",
+    "preis": "310,00"
+   },
+   {
+    "name": "Akku 625 Wh",
+    "einheit": "Stück",
+    "preis": "265,00"
+   },
+   {
+    "name": "Display",
+    "einheit": "Stück",
+    "preis": "38,00"
+   }
+  ]
+ },
+ "tonholz": {
+  "firma": "Tonholz Wendlinger e. K.",
+  "strasse": "Karwendelblick 3",
+  "ort": "82481 Mittenwald",
+  "inhaber": "Korbinian Wendlinger",
+  "rolle": "Lieferer Saitgig (Rohstoffe)",
+  "web": "tonholz-wendlinger.example",
+  "ustid": "DE 000 000 008",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1056 08",
+  "logo": "tonholz",
+  "waren": [
+   {
+    "name": "Ahornbrett",
+    "einheit": "Stück",
+    "preis": "42,00"
+   },
+   {
+    "name": "Fichtendecke",
+    "einheit": "Stück",
+    "preis": "28,00"
+   },
+   {
+    "name": "Mahagonikorpus, Rohling",
+    "einheit": "Stück",
+    "preis": "65,00"
+   }
+  ]
+ },
+ "klangdraht": {
+  "firma": "Klangdraht Pirner OHG",
+  "strasse": "Festspielgasse 19",
+  "ort": "95444 Bayreuth",
+  "inhaber": "Julia und Tim Pirner",
+  "rolle": "Lieferer Saitgig (Fremdbauteile)",
+  "web": "klangdraht.example",
+  "ustid": "DE 000 000 009",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1063 09",
+  "logo": "klangdraht",
+  "waren": [
+   {
+    "name": "Gitarrensaiten",
+    "einheit": "Satz",
+    "preis": "4,80"
+   },
+   {
+    "name": "Basssaiten",
+    "einheit": "Satz",
+    "preis": "14,50"
+   },
+   {
+    "name": "Stimmmechaniken",
+    "einheit": "Satz",
+    "preis": "22,00"
+   }
+  ]
+ },
+ "pickup-pegel": {
+  "firma": "Pickup & Pegel GmbH",
+  "strasse": "Uferpromenade 27",
+  "ort": "90762 Fürth",
+  "inhaber": "Nadine Scholz",
+  "rolle": "Lieferer Saitgig (Fremdbauteile)",
+  "web": "pickup-pegel.example",
+  "ustid": "DE 000 000 010",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1070 10",
+  "logo": "pickup-pegel",
+  "waren": [
+   {
+    "name": "Tonabnehmer Humbucker",
+    "einheit": "Stück",
+    "preis": "34,00"
+   },
+   {
+    "name": "Potentiometer",
+    "einheit": "Stück",
+    "preis": "2,60"
+   },
+   {
+    "name": "Klinkenbuchse",
+    "einheit": "Stück",
+    "preis": "1,90"
+   }
+  ]
+ },
+ "farbquell": {
+  "firma": "Farbquell Lacke KG",
+  "strasse": "Gäubodenring 44",
+  "ort": "94315 Straubing",
+  "inhaber": "Thomas Reisinger",
+  "rolle": "Lieferer beider (Hilfsstoffe)",
+  "web": "farbquell.example",
+  "ustid": "DE 000 000 011",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1077 11",
+  "logo": "farbquell",
+  "waren": [
+   {
+    "name": "Klarlack",
+    "einheit": "Liter",
+    "preis": "16,80"
+   },
+   {
+    "name": "Holzleim",
+    "einheit": "kg",
+    "preis": "7,40"
+   },
+   {
+    "name": "Schleifpapier",
+    "einheit": "Packung",
+    "preis": "9,90"
+   }
+  ]
+ },
+ "schraubfix": {
+  "firma": "Schraubfix Donau GmbH",
+  "strasse": "Hafenweg 12",
+  "ort": "94469 Deggendorf",
+  "inhaber": "Ivana Petrović",
+  "rolle": "Lieferer beider (Hilfsstoffe)",
+  "web": "schraubfix-donau.example",
+  "ustid": "DE 000 000 012",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1084 12",
+  "logo": "schraubfix",
+  "waren": [
+   {
+    "name": "Schrauben M5",
+    "einheit": "Packung",
+    "preis": "8,50"
+   },
+   {
+    "name": "Muttern M5",
+    "einheit": "Packung",
+    "preis": "6,20"
+   },
+   {
+    "name": "Unterlegscheiben",
+    "einheit": "Packung",
+    "preis": "3,40"
+   }
+  ]
+ },
+ "kartonia": {
+  "firma": "Kartonia Verpackungen GmbH",
+  "strasse": "Markgrafenallee 60",
+  "ort": "91522 Ansbach",
+  "inhaber": "Stefan Albrecht",
+  "rolle": "Lieferer beider (Verpackungsmaterial)",
+  "web": "kartonia.example",
+  "ustid": "DE 000 000 013",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1091 13",
+  "logo": "kartonia",
+  "waren": [
+   {
+    "name": "Versandkarton groß",
+    "einheit": "Stück",
+    "preis": "3,60"
+   },
+   {
+    "name": "Luftpolsterfolie",
+    "einheit": "Rolle",
+    "preis": "21,00"
+   },
+   {
+    "name": "Holzpalette",
+    "einheit": "Stück",
+    "preis": "14,00"
+   }
+  ]
+ },
+ "kolbinger": {
+  "firma": "Maschinenbau Kolbinger GmbH",
+  "strasse": "Lechhauser Feld 101",
+  "ort": "86165 Augsburg",
+  "inhaber": "Rita Kolbinger",
+  "rolle": "Lieferer beider (Anlagen, Reparaturen)",
+  "web": "mb-kolbinger.example",
+  "ustid": "DE 000 000 014",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1098 14",
+  "logo": "kolbinger",
+  "waren": [
+   {
+    "name": "CNC-Fräsmaschine",
+    "einheit": "Stück",
+    "preis": "48.000,00"
+   },
+   {
+    "name": "Rohrbiegemaschine",
+    "einheit": "Stück",
+    "preis": "26.500,00"
+   },
+   {
+    "name": "Wartung",
+    "einheit": "Stunde",
+    "preis": "95,00"
+   }
+  ]
+ },
+ "klecks-klammer": {
+  "firma": "Klecks & Klammer e. Kfr.",
+  "strasse": "Dreiflüsseplatz 2",
+  "ort": "94032 Passau",
+  "inhaber": "Leyla Demir",
+  "rolle": "Lieferer beider (Büromaterial, Büromöbel)",
+  "web": "klecks-klammer.example",
+  "ustid": "DE 000 000 015",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1105 15",
+  "logo": "klecks-klammer",
+  "waren": [
+   {
+    "name": "Kopierpapier A4",
+    "einheit": "Karton",
+    "preis": "24,90"
+   },
+   {
+    "name": "Toner schwarz",
+    "einheit": "Stück",
+    "preis": "68,00"
+   },
+   {
+    "name": "Bürostuhl",
+    "einheit": "Stück",
+    "preis": "219,00"
+   }
+  ]
+ },
+ "gipfelrad": {
+  "firma": "Gipfelrad Sporthandel GmbH",
+  "strasse": "Wendelsteinstraße 33",
+  "ort": "83022 Rosenheim",
+  "inhaber": "Florian Maier",
+  "rolle": "Kunde AK-Bikes",
+  "web": "gipfelrad.example",
+  "ustid": "DE 000 000 016",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1112 16",
+  "logo": "gipfelrad",
+  "waren": [
+   {
+    "name": "Fahrräder",
+    "einheit": "Stück",
+    "preis": "1.099,00"
+   },
+   {
+    "name": "Fahrradhelm",
+    "einheit": "Stück",
+    "preis": "59,90"
+   }
+  ]
+ },
+ "notenschluessel": {
+  "firma": "Musikhaus Notenschlüssel OHG",
+  "strasse": "Alte Mainstraße 7",
+  "ort": "97070 Würzburg",
+  "inhaber": "Anna Röder und Paul Stein",
+  "rolle": "Kunde Saitgig",
+  "web": "musikhaus-notenschluessel.example",
+  "ustid": "DE 000 000 017",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1119 17",
+  "logo": "notenschluessel",
+  "waren": [
+   {
+    "name": "E-Gitarre",
+    "einheit": "Stück",
+    "preis": "949,00"
+   },
+   {
+    "name": "Gitarrenkoffer",
+    "einheit": "Stück",
+    "preis": "89,00"
+   }
+  ]
+ },
+ "brettlwerk": {
+  "firma": "Brettlwerk Allgäu GmbH",
+  "strasse": "Nebelhornweg 21",
+  "ort": "87435 Kempten",
+  "inhaber": "Lukas Zeller",
+  "rolle": "Modellunternehmen (Fertigung)",
+  "web": "brettlwerk.example",
+  "ustid": "DE 000 000 018",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1126 18",
+  "logo": "brettlwerk",
+  "waren": [
+   {
+    "name": "Snowboard „Firn 158“",
+    "einheit": "Stück",
+    "preis": "329,00"
+   },
+   {
+    "name": "Skateboard „Kurbel“",
+    "einheit": "Stück",
+    "preis": "84,00"
+   }
+  ],
+  "info": "Herstellung von Snowboards und Skateboards"
+ },
+ "fernweg": {
+  "firma": "Spedition Fernweg GmbH",
+  "strasse": "Osthafenring 70",
+  "ort": "93055 Regensburg",
+  "inhaber": "Karin Vogl",
+  "rolle": "Spedition",
+  "web": "spedition-fernweg.example",
+  "ustid": "DE 000 000 019",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1133 19",
+  "logo": "lkw-sattelzug",
+  "waren": [
+   {
+    "name": "Fracht",
+    "einheit": "Fahrt",
+    "preis": "180,00"
+   }
+  ]
+ },
+ "sausewind": {
+  "firma": "Kurierdienst Sausewind e. K.",
+  "strasse": "Frankengasse 16",
+  "ort": "90402 Nürnberg",
+  "inhaber": "Ole Winter",
+  "rolle": "Spedition",
+  "web": "sausewind.example",
+  "ustid": "DE 000 000 020",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1140 20",
+  "logo": "lkw-lieferwagen",
+  "waren": [
+   {
+    "name": "Expresszustellung",
+    "einheit": "Fahrt",
+    "preis": "45,00"
+   }
+  ]
+ },
+ "bergauf": {
+  "firma": "Logistik Bergauf KG",
+  "strasse": "Illerstraße 52",
+  "ort": "87437 Kempten",
+  "inhaber": "Marlene Haug",
+  "rolle": "Spedition",
+  "web": "bergauf.example",
+  "ustid": "DE 000 000 021",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1147 21",
+  "logo": "lkw-anhaenger",
+  "waren": [
+   {
+    "name": "Fracht",
+    "einheit": "Fahrt",
+    "preis": "140,00"
+   }
+  ]
+ },
+ "donaubank": {
+  "firma": "Donau-Kreditbank AG",
+  "strasse": "Bankgasse 1",
+  "ort": "93047 Regensburg",
+  "inhaber": "Vorstand: Dr. Uta Kern",
+  "rolle": "Bank",
+  "web": "donau-kreditbank.example",
+  "ustid": "DE 000 000 022",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1154 22",
+  "logo": "bank",
+  "waren": [],
+  "bic": "DONADE00XXX"
+ },
+ "musterau": {
+  "firma": "Gemeinde Musterau",
+  "strasse": "Rathausplatz 1",
+  "ort": "93000 Musterau",
+  "inhaber": "Erste Bürgermeisterin Eva Brandl",
+  "rolle": "Gemeinde",
+  "web": "musterau.example",
+  "ustid": "DE 000 000 023",
+  "bank": "Donau-Kreditbank AG",
+  "iban": "DE00 7000 0000 0000 1161 23",
+  "logo": "gemeinde",
+  "waren": []
+ }
+}

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vokabelheft – Auswahl und Export</title>
+<!-- Gemeinsame Vorlage für „IT Vokabelheft.html“ und „BwR Vokabelheft.html“.
+     Nicht direkt öffnen: Die Skripte setzen Fach-Einstellungen und Markdown ein. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-size:14px;color:#111;background:#f2f2f2}
+header{background:#000;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:5}
+header h1{font-size:19px;margin:0;letter-spacing:-.2px}
+#waehler{background:#fff;color:#000;border:0;max-width:760px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auswahlbox{position:absolute;left:12px;right:12px;top:100%;background:#fff;color:#111;border:2px solid #000;border-radius:0 0 6px 6px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-height:75vh;overflow:auto;display:none}
+.auswahlbox.offen{display:block}
+.gruppen{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px 22px}
+.gruppe h3{font-size:14px;margin:0 0 4px;border-bottom:1.5px solid #000;padding-bottom:3px}
+.gruppe label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;cursor:pointer;font-size:13px}
+.gruppe h3 label{font-size:14px}
+.gruppe input{margin-top:2px;width:16px;height:16px}
+.gruppe .anz{color:#888;font-size:12px;margin-left:auto;padding-left:8px}
+.boxleiste{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.wrap{display:grid;grid-template-columns:minmax(560px,1.15fr) minmax(420px,1fr);gap:16px;padding:16px;align-items:start}
+@media (max-width:1150px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #ccc;border-radius:6px;padding:12px 14px}
+.panel h2{font-size:15px;margin:0 0 8px;border-bottom:2px solid #000;padding-bottom:4px}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button{font:inherit;padding:5px 10px;border:1px solid #000;background:#fff;border-radius:4px;cursor:pointer}
+button:hover{background:#eee}
+button.haupt{background:#000;color:#fff}button.haupt:hover{background:#333}
+.zaehler{margin-left:auto;font-size:13px;color:#444}
+table.auswahl{width:100%;border-collapse:collapse;font-size:13px}
+.auswahl th,.auswahl td{border-bottom:1px solid #ddd;padding:5px 6px;vertical-align:top;text-align:left}
+.auswahl thead th{background:#e6e6e6;position:sticky;top:0;z-index:1}
+.auswahl tr.mod td{background:#000;color:#fff;font-weight:bold;font-size:14px;padding:6px 8px;cursor:default}
+.auswahl tr.mod td small{display:block;font-weight:normal;font-size:12px;color:#ddd;margin-top:2px}
+.auswahl tr.mod button{float:right;font-size:12px;padding:1px 7px;margin-left:6px;background:#000;color:#fff;border-color:#fff}
+.auswahl td.nr{width:26px;color:#666}
+.auswahl td.b{font-weight:bold;width:22%}
+.auswahl td.klein{font-size:12px;color:#333;overflow-wrap:anywhere}
+.auswahl td.zahl{text-align:center;font-weight:bold;width:34px}
+.auswahl td.h,.auswahl th.h{width:34px;text-align:center}
+.auswahl input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+.auswahl tr.aus td:not(.h){color:#aaa;text-decoration:line-through}
+.auswahl tr.z:hover td{background:#fafafa}
+.auswahl tr.trenn td{border-top:2px solid #000}
+.auswahl tr.zs td:not(.h){color:#999}
+.auswahl tr.zs td.b::after{content:" → Sonstiges";font-weight:normal;font-style:italic;font-size:11px;color:#999}
+code{font-size:12px;background:#f0f0f0;padding:0 3px}
+.optionen{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-bottom:12px;font-size:13px}
+.optionen input[type=text]{font:inherit;padding:3px 5px;width:100%}
+.export{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.vorschau{position:sticky;top:12px}
+iframe{width:100%;height:calc(100vh - 260px);min-height:500px;border:1px solid #999;background:#888}
+.leer{color:#777;font-style:italic;padding:10px 0}
+.umfang{font-size:13px;margin:-4px 0 10px;padding:5px 9px;background:#f5f5f5;border-left:4px solid #000}
+.umfang b{font-size:14px}
+.versteckt{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="kopftitel">Vokabelheft</h1>
+  <button id="waehler" title="Auswahl ändern"></button>
+  <div class="auswahlbox" id="auswahlbox">
+    <div class="gruppen" id="gruppen"></div>
+    <div class="boxleiste">
+      <button id="boxKeine">Auswahl leeren</button>
+      <button class="haupt" id="boxFertig">Fertig</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="panel">
+    <h2>Begriffe auswählen</h2>
+    <div class="leiste">
+      <button id="alle">Alle anhaken</button>
+      <button id="keine">Alle abwählen</button>
+      <button id="kern">Nur Kernbegriffe</button>
+      <button id="ap">Nur Begriffe aus der AP</button>
+      <span class="zaehler" id="zaehler"></span>
+    </div>
+    <table class="auswahl">
+      <thead id="kopf"></thead>
+      <tbody id="liste"></tbody>
+    </table>
+  </section>
+
+  <section class="panel vorschau">
+    <h2>Export</h2>
+    <div class="optionen" id="optionen">
+      <label for="optLayout">Layout</label>
+      <select id="optLayout">
+        <option value="normal">normal</option>
+        <option value="kompakt">kompakt (zweispaltig, kleine Schrift)</option>
+      </select>
+      <label for="optKuerzen" id="optKuerzenL">Kürzen</label>
+      <select id="optKuerzen">
+        <option value="0">nicht kürzen</option>
+        <option value="1">ohne AP-Treffer → „Sonstiges“</option>
+        <option value="2">unter 2 AP-Treffern → „Sonstiges“</option>
+        <option value="3">unter 3 AP-Treffern → „Sonstiges“</option>
+      </select>
+      <label for="optSonst" id="optSonstL">„Sonstiges“</label>
+      <select id="optSonst">
+        <option value="zeigen">klein am Ende jedes Teils auflisten</option>
+        <option value="erkl">klein mit Erklärung (zwei nebeneinander)</option>
+        <option value="weg">ganz weglassen</option>
+      </select>
+      <label for="optSeiten" id="optSeitenL">Mehrere Teile</label>
+      <select id="optSeiten">
+        <option value="fort">fortlaufend</option>
+        <option value="neu">jeder Teil auf neuer Seite</option>
+      </select>
+      <label for="optKopf">Kopfzeile</label>
+      <select id="optKopf">
+        <option value="ja">Name / Klasse / Datum</option>
+        <option value="nein">ohne</option>
+      </select>
+      <label for="optTitel">Untertitel</label>
+      <input type="text" id="optTitel" placeholder="wird aus der Auswahl gebildet">
+    </div>
+    <div class="umfang" id="umfang"></div>
+    <div class="export">
+      <button class="haupt" id="exHtml">HTML speichern</button>
+      <button class="haupt" id="exPdf">PDF (drucken)</button>
+      <button class="haupt" id="exMd">Markdown speichern</button>
+    </div>
+    <iframe id="vorschau" title="Vorschau"></iframe>
+  </section>
+</div>
+
+<script type="text/markdown" id="md">
+@@MD@@
+</script>
+
+<script>
+"use strict";
+const FACH = @@FACH@@;
+// Spaltenverhalten (Klasse im Export, Voreinstellung); unbekannte Spalten: anzeigen
+const SPALTEN = {
+  "verknüpft mit": { cls: "v", leerBar: false },
+  "AP":            { cls: "zahl", titel: "AP-Treffer", leerBar: false },
+  "Fundstellen":   { cls: "f", std: "weg", leerBar: false },
+};
+const voreinstellung = s => FACH.leer.includes(s) ? "leer" : FACH.weg.includes(s) ? "weg" : (SPALTEN[s] || {}).std || "zeigen";
+const $ = id => document.getElementById(id);
+const lsGet = k => { try { return localStorage.getItem(FACH.speicher + k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(FACH.speicher + k, v); } catch {} };
+
+// ---------- Markdown einlesen ----------
+function zellen(z) { return z.replace(/^\||\|\s*$/g, "").split(/(?<!\\)\|/).map(s => s.trim().replace(/\\\|/g, "|")); }
+// „### 2.1 Titel“, „### Unit 3: Titel“ oder „### Titel“ (wird durchnummeriert)
+function teilKopf(s, nr) {
+  const h = s.match(/^(\d\S*) +(.*)$/) || s.match(/^([^:]{1,14}): +(.*)$/);
+  return h ? { id: h[1], titel: h[2].trim() } : { id: String(nr), titel: s };
+}
+function parse(md) {
+  const module = [];
+  const ohneTeile = !/^### /m.test(md);          // nur eine Tabelle: ein einziger Teil
+  let gruppe = "", akt = null;
+  for (const zeile of md.split("\n")) {
+    if (/^## /.test(zeile)) {
+      gruppe = zeile.slice(3).trim();
+      akt = null;
+      if (!ohneTeile) continue;                   // Abschnitte ohne „### “ (Anhänge) zählen nicht als Teile
+    }
+    if (/^### /.test(zeile) || (ohneTeile && (/^## /.test(zeile) || (!akt && /^\| *# *\|/.test(zeile))))) {
+      const s = /^##/.test(zeile) ? zeile.replace(/^#+ +/, "").trim() : "";
+      akt = { ...(s ? teilKopf(s, module.length + 1) : { id: "", titel: FACH.lang }), gruppe: ohneTeile ? FACH.einheitMz : gruppe, spalten: [], zeilen: [], notiz: [] };
+      module.push(akt);
+      if (s) continue;
+    }
+    if (!akt) continue;
+    if (/^\| *# *\|/.test(zeile)) { akt.spalten = zellen(zeile); continue; }
+    if (/^\| *\d+ *\|/.test(zeile)) {
+      const z = zellen(zeile), r = {};
+      akt.spalten.forEach((s, k) => r[s] = z[k] || "");
+      r.wort = r[akt.spalten[1]];                 // erste Spalte nach „#“: das Stichwort
+      akt.zeilen.push(r);
+    } else if (zeile.trim() && !/^\|/.test(zeile) && !/^---/.test(zeile)) {
+      akt.notiz.push(zeile.trim());
+    }
+  }
+  // „Kernbegriffe: Nr. 1–6“ markiert die ersten Zeilen als Kernbegriffe
+  for (const m of module) {
+    const k = m.notiz.map(n => n.match(/^Kernbegriffe: Nr\. 1–(\d+)/)).find(Boolean);
+    m.notiz = m.notiz.filter(t => !/^Kernbegriffe:/.test(t));
+    m.zeilen.forEach((z, i) => z.kern = k ? i < +k[1] : false);
+  }
+  return module;
+}
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function inl(s) {
+  return String(s).split(/(`[^`]*`)/).map(t =>
+    t.startsWith("`") && t.endsWith("`") && t.length > 1
+      ? "<code>" + esc(t.slice(1, -1)) + "</code>"
+      : esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  ).join("");
+}
+
+const MODULE = parse($("md").textContent);
+const GRUPPEN = [...new Set(MODULE.map(m => m.gruppe))].map(g => ({ name: g, module: MODULE.filter(m => m.gruppe === g) }));
+const WORT = (MODULE.find(m => m.spalten[1]) || { spalten: ["#", "Begriff"] }).spalten[1];
+const EXTRA = [...new Set(MODULE.flatMap(m => m.spalten.slice(2)))];
+const HAT_KERN = MODULE.some(m => m.zeilen.some(z => z.kern));
+const HAT_AP = EXTRA.includes("AP");
+document.title = `${FACH.titel} ${FACH.kurz} – Auswahl und Export`;
+$("kopftitel").textContent = `${FACH.titel} ${FACH.kurz}`;
+$("kern").classList.toggle("versteckt", !HAT_KERN);
+$("ap").classList.toggle("versteckt", !HAT_AP);
+
+// ---------- Exportoptionen je Spalte ----------
+(function optionen() {
+  const box = $("optionen"), vor = $("optSeitenL");
+  [WORT, ...EXTRA].forEach((s, k) => {
+    const d = SPALTEN[s] || {};
+    const l = document.createElement("label"); l.htmlFor = "sp" + k; l.textContent = d.titel || s;
+    const sel = document.createElement("select"); sel.id = "sp" + k;
+    sel.innerHTML = `<option value="zeigen">anzeigen</option>` +
+      (d.leerBar !== false ? `<option value="leer">leer lassen (zum Ausfüllen)</option>` : "") +
+      (k ? `<option value="weg">weglassen</option>` : "");
+    sel.value = lsGet("sp:" + s) || voreinstellung(s);
+    sel.onchange = () => { lsSet("sp:" + s, sel.value); aktualisiere(); };
+    box.insertBefore(l, vor); box.insertBefore(sel, vor);
+  });
+})();
+function spaltenModus() { const o = {}; [WORT, ...EXTRA].forEach((s, k) => o[s] = $("sp" + k).value); return o; }
+
+// ---------- Auswahl der Module / Lernbereiche ----------
+let gewaehlteIds = (() => {
+  try {
+    const a = JSON.parse(lsGet("auswahl") || "null");
+    if (Array.isArray(a) && a.length) return a.filter(id => MODULE.some(m => m.id === id));
+  } catch {}
+  const alt = lsGet("modul");                    // ältere Fassung: ein Modul als Index
+  if (alt !== null && MODULE[alt]) return [MODULE[alt].id];
+  return MODULE.length ? [MODULE[0].id] : [];
+})();
+const gewaehlteModule = () => MODULE.filter(m => gewaehlteIds.includes(m.id));
+
+function baueAuswahlbox() {
+  $("gruppen").innerHTML = GRUPPEN.map((g, gi) => `
+    <div class="gruppe">
+      <h3><label><input type="checkbox" data-g="${gi}"> ${esc(g.name)} <span class="anz">alle ${g.module.length}</span></label></h3>
+      ${g.module.map(m => `<label><input type="checkbox" data-m="${esc(m.id)}"> <span><b>${esc(m.id)}</b> ${esc(m.titel)}</span><span class="anz">${m.zeilen.length}</span></label>`).join("")}
+    </div>`).join("");
+  $("gruppen").querySelectorAll("input[data-m]").forEach(cb => cb.onchange = () => {
+    const id = cb.dataset.m;
+    gewaehlteIds = cb.checked ? [...gewaehlteIds, id] : gewaehlteIds.filter(x => x !== id);
+    auswahlGeaendert();
+  });
+  $("gruppen").querySelectorAll("input[data-g]").forEach(cb => cb.onchange = () => {
+    const ids = GRUPPEN[+cb.dataset.g].module.map(m => m.id);
+    gewaehlteIds = cb.checked ? [...new Set([...gewaehlteIds, ...ids])] : gewaehlteIds.filter(x => !ids.includes(x));
+    auswahlGeaendert();
+  });
+}
+function zeigeAuswahlbox() {
+  $("gruppen").querySelectorAll("input[data-m]").forEach(cb => cb.checked = gewaehlteIds.includes(cb.dataset.m));
+  $("gruppen").querySelectorAll("input[data-g]").forEach(cb => {
+    const ids = GRUPPEN[+cb.dataset.g].module.map(m => m.id), n = ids.filter(id => gewaehlteIds.includes(id)).length;
+    cb.checked = n === ids.length; cb.indeterminate = n > 0 && n < ids.length;
+  });
+  const ms = gewaehlteModule();
+  $("waehler").textContent = (ms.length ? auswahlName(ms) : `${FACH.einheitMz} wählen`) + "  ▾";
+}
+function auswahlGeaendert() {
+  lsSet("auswahl", JSON.stringify(gewaehlteIds));
+  zeigeAuswahlbox();
+  baueListe();
+}
+$("waehler").onclick = e => { e.stopPropagation(); $("auswahlbox").classList.toggle("offen"); };
+$("boxFertig").onclick = () => $("auswahlbox").classList.remove("offen");
+$("boxKeine").onclick = () => { gewaehlteIds = []; auswahlGeaendert(); };
+document.addEventListener("click", e => { if (!$("auswahlbox").contains(e.target) && e.target !== $("waehler")) $("auswahlbox").classList.remove("offen"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("auswahlbox").classList.remove("offen"); });
+
+// Name der Auswahl: ganze Gruppen zusammenfassen
+function auswahlTeile(ms) {
+  const teile = [];
+  for (const g of GRUPPEN) {
+    const drin = g.module.filter(m => ms.includes(m));
+    if (!drin.length) continue;
+    if (drin.length === g.module.length && g.module.length > 1) teile.push({ gruppe: g, text: g.name.replace(/:.*$/, ""), kurz: gruppenKurz(g.name) });
+    else drin.forEach(m => teile.push({ modul: m, text: m.id, kurz: m.id }));
+  }
+  return teile;
+}
+function gruppenKurz(name) {
+  const j = name.match(/^Jahrgangsstufe (\d+)/); if (j) return j[1];
+  const l = name.match(/^Lernbereich (\d+)/); if (l) return "LB " + l[1];
+  return name.replace(/:.*$/, "");
+}
+const MEHRZAHL = { Jahrgangsstufe: "Jahrgangsstufen", Lernbereich: "Lernbereiche", Kapitel: "Kapitel", Thema: "Themen", Modul: "Module", Unit: "Units", Lektion: "Lektionen", Band: "Bände", [FACH.einheit]: FACH.einheitMz };
+function auswahlName(ms) {
+  if (ms.length === 1) {                          // „Unit 3 At school“, aber nicht „Unit Unit 3 …“
+    const m = ms[0], vor = !m.id || m.id.startsWith(FACH.einheit) ? "" : FACH.einheit + " ";
+    return `${vor}${m.id} ${m.titel}`.trim();
+  }
+  const t = auswahlTeile(ms);
+  if (t.length === 1 && t[0].gruppe) return t[0].gruppe.name;
+  // nur ganze Gruppen gleicher Art: „Jahrgangsstufen 7 und 8“
+  const art = t.map(x => x.gruppe && x.gruppe.name.match(/^(\S+) (\d+)/));
+  if (t.length > 1 && art.every(a => a && MEHRZAHL[a[1]] && a[1] === art[0][1])) {
+    const nr = art.map(a => a[2]);
+    return MEHRZAHL[art[0][1]] + " " + nr.slice(0, -1).join(", ") + " und " + nr.at(-1);
+  }
+  return t.map(x => x.gruppe ? x.text : `${x.text}`).join(", ").replace(/^/, t.every(x => x.modul && !x.modul.id.startsWith(FACH.einheit)) ? FACH.einheitMz + " " : "");
+}
+function auswahlKurz(ms) {
+  if (ms.length === 1) return ms[0].id;
+  const t = auswahlTeile(ms);
+  return t.length <= 2 ? t.map(x => x.kurz).join(" + ") : "";
+}
+
+// ---------- Abwahl einzelner Begriffe (je Modul gespeichert) ----------
+const abwahl = new Map();
+function abwahlVon(m) {
+  if (!abwahl.has(m.id)) {
+    let s; try { s = new Set(JSON.parse(lsGet(m.id) || "[]")); } catch { s = new Set(); }
+    abwahl.set(m.id, s);
+  }
+  return abwahl.get(m.id);
+}
+const speichereAbwahl = m => lsSet(m.id, JSON.stringify([...abwahlVon(m)]));
+const gewaehlt = m => m.zeilen.filter(z => !abwahlVon(m).has(z.wort));
+
+function baueListe() {
+  const ms = gewaehlteModule();
+  const sp = [...new Set(ms.flatMap(m => m.spalten.slice(1)))];
+  if (!sp.length) sp.push(WORT);
+  $("kopf").innerHTML = "<tr><th>#</th>" + sp.map(s => `<th>${esc(s)}</th>`).join("") + `<th class="h" title="ins Heft übernehmen">✔</th></tr>`;
+  const tb = $("liste"); tb.innerHTML = "";
+  const breite = sp.length + 2;
+  if (!ms.length) tb.innerHTML = `<tr><td colspan="${breite}" class="leer">Oben eine Auswahl treffen: einzelne ${esc(FACH.einheitMz)} oder ganze Gruppen.</td></tr>`;
+  for (const m of ms) {
+    const kopf = document.createElement("tr"); kopf.className = "mod";
+    kopf.innerHTML = `<td colspan="${breite}"><button data-a="weg" title="Aus der Auswahl nehmen">✕</button><button data-a="alle">alle</button><button data-a="keine">keine</button>${esc(m.id)} ${esc(m.titel)}${m.notiz.length ? `<small>${m.notiz.map(inl).join(" ")}</small>` : ""}</td>`;
+    kopf.querySelector('[data-a="alle"]').onclick = () => { abwahlVon(m).clear(); speichereAbwahl(m); baueListe(); };
+    kopf.querySelector('[data-a="keine"]').onclick = () => { m.zeilen.forEach(z => abwahlVon(m).add(z.wort)); speichereAbwahl(m); baueListe(); };
+    kopf.querySelector('[data-a="weg"]').onclick = () => { gewaehlteIds = gewaehlteIds.filter(x => x !== m.id); auswahlGeaendert(); };
+    tb.appendChild(kopf);
+    if (!m.zeilen.length) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td colspan="${breite}" class="leer">Keine eigenen Begriffe.</td>`; tb.appendChild(tr);
+    }
+    const ersterNichtKern = m.zeilen.some(z => z.kern) ? m.zeilen.find(z => !z.kern) : null;
+    m.zeilen.forEach(z => {
+      const tr = document.createElement("tr");
+      const an = !abwahlVon(m).has(z.wort);
+      const zuSonst = HAT_AP && m.spalten.includes("AP") && +$("optKuerzen").value > 0 && +z["AP"] < +$("optKuerzen").value;
+      tr.className = "z" + (an ? "" : " aus") + (z === ersterNichtKern ? " trenn" : "") + (zuSonst ? " zs" : "");
+      tr.innerHTML = `<td class="nr">${esc(z["#"])}</td>` + sp.map(s => {
+        const c = s === m.spalten[1] ? "b" : s === "AP" ? "zahl" : (s === "Fundstellen" || s === "verknüpft mit") ? "klein" : "";
+        return `<td class="${c}">${inl(z[s] ?? "")}</td>`;
+      }).join("") + `<td class="h"><input type="checkbox" ${an ? "checked" : ""} title="ins Heft übernehmen"></td>`;
+      const cb = tr.querySelector("input");
+      cb.onchange = () => {
+        cb.checked ? abwahlVon(m).delete(z.wort) : abwahlVon(m).add(z.wort);
+        tr.classList.toggle("aus", !cb.checked);
+        speichereAbwahl(m); aktualisiere();
+      };
+      tr.onclick = e => { if (e.target !== cb) { cb.checked = !cb.checked; cb.onchange(); } };
+      tb.appendChild(tr);
+    });
+  }
+  $("optSeiten").classList.toggle("versteckt", ms.length < 2);
+  $("optSeitenL").classList.toggle("versteckt", ms.length < 2);
+  aktualisiere();
+}
+
+function setzeAlle(pruef) {
+  for (const m of gewaehlteModule()) {
+    const s = abwahlVon(m); s.clear();
+    m.zeilen.forEach(z => { if (!pruef(z)) s.add(z.wort); });
+    speichereAbwahl(m);
+  }
+  baueListe();
+}
+$("alle").onclick = () => setzeAlle(() => true);
+$("keine").onclick = () => setzeAlle(() => false);
+$("ap").onclick = () => setzeAlle(z => +z["AP"] > 0);
+$("kern").onclick = () => setzeAlle(z => z.kern);
+
+// ---------- Export ----------
+function opts() {
+  const ms = gewaehlteModule();
+  return { ms, kopf: $("optKopf").value === "ja", neueSeite: $("optSeiten").value === "neu",
+           kompakt: $("optLayout").value === "kompakt",
+           schwelle: HAT_AP ? +$("optKuerzen").value : 0, sonst: $("optSonst").value !== "weg", sonstErkl: $("optSonst").value === "erkl",
+           unter: $("optTitel").value.trim() || (ms.length ? auswahlName(ms) : ""), sp: spaltenModus() };
+}
+function dateiName(endung) {
+  const ms = gewaehlteModule();
+  let teil;
+  if (ms.length === 1) teil = (ms[0].id + "_" + ms[0].titel).replace(/^_/, "");
+  else teil = auswahlTeile(ms).map(x => x.gruppe ? gruppenKurz(x.gruppe.name).replace(/^(\d+)$/, "Jgst$1") : x.text).join("+");
+  return (`${FACH.titel}_${FACH.kurz}_${teil || "leer"}`).replace(/[^\wÄÖÜäöüß.+-]+/g, "_").replace(/_+/g, "_").replace(/_$/, "") + "." + endung;
+}
+
+// Optik nach dem Skill „selbstlernheft-html“
+const EXPORT_CSS = `
+@page{size:A4;margin:11mm 14mm 15mm;
+  @bottom-left{content:"__FUSS__";font:8pt Arial,Helvetica,sans-serif;border-top:.6pt solid #000;vertical-align:top;padding-top:1mm}
+  @bottom-right{content:"Seite " counter(page) " von " counter(pages);font:8pt Arial,Helvetica,sans-serif;border-top:.6pt solid #000;vertical-align:top;padding-top:1mm}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#888;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-size:10.5pt;line-height:1.38;color:#000}
+.page{width:210mm;min-height:297mm;padding:11mm 14mm 15mm;background:#fff;margin:8mm auto}
+@media print{body{background:#fff}.page{width:auto;min-height:0;margin:0;padding:0}}
+.kopf{display:flex;justify-content:space-between;background:#e6e6e6;padding:2mm 3mm;font-size:9.5pt;margin-bottom:3mm}
+.titel{display:flex;justify-content:space-between;align-items:center;border-bottom:3pt solid #000;padding-bottom:2mm;margin-bottom:3mm}
+.titel h1{font-size:22pt;margin:0;letter-spacing:-.3pt}
+.tsub{font-size:10pt;text-transform:uppercase;letter-spacing:1pt}
+.kn{display:inline-flex;align-items:center;justify-content:center;min-width:14mm;height:14mm;padding:0 2.5mm;border-radius:7mm;background:#000;color:#fff;font-size:15pt;font-weight:bold;white-space:nowrap}
+.info{border-left:2.5pt solid #000;padding-left:3mm;margin:0 0 3mm;font-size:9.6pt;line-height:1.35}
+.teil{margin-top:5mm}
+.teil.neu{break-before:page;page-break-before:always;margin-top:0}
+.t tr.kapz th{background:none;border:0;padding:0 0 2.5mm;font-weight:bold}
+.kap{font-size:15pt;display:flex;align-items:center;gap:3mm;border-bottom:2.5pt solid #000;padding-bottom:1.5mm}
+.t tr.frei td{border:0;padding:0}
+.t tr.frei .info{margin:1mm 0 1.5mm}
+.kap .kn{min-width:10mm;height:10mm;font-size:11pt;padding:0 2mm}
+table{border-collapse:collapse}
+.t{width:100%;margin:1mm 0}
+.t th,.t td{border:.6pt solid #000;padding:1.2mm 2mm;vertical-align:top;text-align:left}
+.t th{background:#e2e2e2}
+.t tbody.anf{break-inside:avoid;page-break-inside:avoid}
+.t tr{break-inside:avoid;page-break-inside:avoid}
+.t td.nr{width:8mm;text-align:center}
+.t td.b{font-weight:bold;width:40mm}
+.t td.b.lz{width:45mm}
+.t td.v{width:38mm;font-size:9pt}
+.t td.zahl,.t th.zahl{width:10mm;text-align:center}
+.t td.f{width:38mm;font-size:8pt}
+.t td.lz{width:62mm;height:12mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(6mm - .6pt),#999 calc(6mm - .6pt),#999 6mm)}
+code{font-family:"Courier New",Consolas,monospace;font-size:9.5pt}
+.leer{font-style:italic}
+.sonst{font-size:8.5pt;font-style:italic;margin:1mm 0 0;line-height:1.3}
+.sonst b{font-style:normal}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 4mm;font-size:8.5pt;line-height:1.25;padding:.4mm 0}
+.sgrid b{font-weight:bold}
+.slz{display:inline-block;width:60%;border-bottom:.5pt solid #999;height:1em}
+`;
+// Zusatz für das kompakte Layout (zweispaltig, klein)
+const KOMPAKT_CSS = `
+@page{margin:8mm 9mm 10mm;
+  @bottom-left{font-size:6.5pt}@bottom-right{font-size:6.5pt}}
+body{font-size:7pt;line-height:1.15}
+.t tr.spk{display:none}
+.t tr.kapz th{padding:0 0 .6mm}
+.t tr.frei .info{margin:.4mm 0 .6mm}
+.page{padding:8mm 9mm 10mm}
+.kopf{padding:1mm 2mm;font-size:7.5pt;margin-bottom:1.5mm}
+.titel{padding-bottom:1mm;margin-bottom:1.5mm;border-bottom-width:2pt}
+.titel h1{font-size:14pt}
+.tsub{font-size:7pt;letter-spacing:.5pt}
+.titel .kn{min-width:9mm;height:9mm;font-size:10pt;padding:0 2mm}
+.info{font-size:6.8pt;line-height:1.25;margin-bottom:1.5mm;border-left-width:1.5pt;padding-left:2mm}
+.inhalt{column-count:2;column-gap:4mm;column-rule:.4pt solid #bbb}
+.teil{margin-top:1.6mm}
+.teil:first-child{margin-top:0}
+.kap{font-size:8.5pt;gap:1.5mm;border-bottom-width:1pt;padding-bottom:.4mm}
+.kap .kn{min-width:5.5mm;height:4.2mm;font-size:6.5pt;padding:0 1mm}
+.t{margin:0}
+.t th,.t td{border-width:.4pt;padding:.25mm .8mm}
+.t th{font-size:6.6pt}
+.t td.nr{width:3.5mm;padding-left:.3mm;padding-right:.3mm}
+.t td.b{width:24mm}
+.t td.b.lz{width:26mm}
+.t td.v{width:20mm;font-size:6.2pt}
+.t td.zahl,.t th.zahl{width:5mm}
+.t td.f{width:20mm;font-size:5.8pt}
+.t td.lz{width:40mm;height:6.5mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(3.25mm - .4pt),#999 calc(3.25mm - .4pt),#999 3.25mm)}
+code{font-size:6.8pt}
+.sonst{font-size:6.3pt;margin-top:.4mm;line-height:1.2}
+.sgrid{font-size:6.3pt;line-height:1.15;gap:0 2.5mm;padding:.15mm 0}
+`;
+
+function sichtbareSpalten(o) { return EXTRA.filter(s => o.ms.some(m => m.spalten.includes(s)) && o.sp[s] !== "weg"); }
+
+// Aufteilung in Tabelle und „Sonstiges“ nach der AP-Schwelle
+function teile(m, o) {
+  const alle = gewaehlt(m);
+  if (!o.schwelle || !m.spalten.includes("AP")) return { rows: alle, sonst: [] };
+  return { rows: alle.filter(z => +z["AP"] >= o.schwelle), sonst: alle.filter(z => +z["AP"] < o.schwelle) };
+}
+// Grund für „Sonstiges“, z. B. „(0× in AP)“ oder „(unter 2× in AP)“
+function sonstGrund(o) { return o.schwelle === 1 ? "(0× in AP)" : `(unter ${o.schwelle}× in AP)`; }
+function sonstHtml(sonst, o) {
+  if (!sonst.length || !o.sonst) return "";
+  return `<p class="sonst"><b>Sonstiges</b> ${sonstGrund(o)}<b>:</b> ${sonst.map(z => inl(z.wort)).join(" · ")}</p>`;
+}
+// Eine Tabelle je Teil. Überschrift, Spaltenzeile, Hinweis und die ersten zwei Einträge bilden
+// einen Block (tbody.anf), der nicht getrennt wird: So bleibt die Überschrift nie allein am
+// Seiten- oder Spaltenende. Bei einem Umbruch wird nichts wiederholt.
+// Hinweise und „Sonstiges“ sind Zeilen ohne Rahmen im Tabellenkörper.
+// Gibt "" zurück, wenn der Teil nichts enthält.
+function tabelleHtml(m, o, sichtbar, mitUeberschrift) {
+  const { rows, sonst } = teile(m, o);
+  const sonstSichtbar = sonst.length && o.sonst;
+  if (!rows.length && !sonstSichtbar) return "";
+  const n = 2 + sichtbar.length;
+  const kopf = [];
+  if (mitUeberschrift) kopf.push(`<tr class="kapz"><th colspan="${n}"><span class="kap"><span class="kn">${esc(m.id)}</span>${esc(m.titel)}</span></th></tr>`);
+  if (rows.length) kopf.push(`<tr class="spk"><th>#</th><th>${esc(m.spalten[1])}</th>${sichtbar.map(s => `<th class="${(SPALTEN[s] || {}).cls || ""}">${esc(s)}</th>`).join("")}</tr>`);
+  const body = [];
+  if (m.notiz.length) body.push(`<tr class="frei"><td colspan="${n}"><div class="info">${m.notiz.map(inl).join("<br>")}</div></td></tr>`);
+  rows.forEach((z, k) => {
+    let r = `<td class="nr">${k + 1}</td>${o.sp[WORT] === "leer" ? `<td class="b lz"></td>` : `<td class="b">${inl(z.wort)}</td>`}`;
+    for (const sp of sichtbar) r += o.sp[sp] === "leer" ? `<td class="lz"></td>` : `<td class="${(SPALTEN[sp] || {}).cls || ""}">${inl(z[sp] ?? "")}</td>`;
+    body.push(`<tr>${r}</tr>`);
+  });
+  if (sonstSichtbar && !o.sonstErkl) body.push(`<tr class="frei"><td colspan="${n}">${sonstHtml(sonst, o)}</td></tr>`);
+  if (sonstSichtbar && o.sonstErkl) {
+    const erkl = z => o.sp["Bedeutung"] === "leer" ? `<span class="slz"></span>` : inl(z["Bedeutung"] ?? "");
+    body.push(`<tr class="frei"><td colspan="${n}"><p class="sonst"><b>Sonstiges</b> ${sonstGrund(o)}<b>:</b></p></td></tr>`);
+    for (let i = 0; i < sonst.length; i += 2) {
+      const paar = sonst.slice(i, i + 2).map(z => `<div><b>${inl(z.wort)}:</b> ${erkl(z)}</div>`).join("");
+      body.push(`<tr class="frei"><td colspan="${n}"><div class="sgrid">${paar}</div></td></tr>`);
+    }
+  }
+  const anfang = kopf.length + (m.notiz.length ? 1 : 0) + Math.min(2, rows.length);
+  const alle = kopf.concat(body);
+  return `<table class="t"><tbody class="anf">${alle.slice(0, anfang).join("")}</tbody>`
+    + (alle.length > anfang ? `<tbody>\n${alle.slice(anfang).join("\n")}\n</tbody>` : "") + `</table>`;
+}
+function exportHtml() {
+  const o = opts(), sichtbar = sichtbareSpalten(o);
+  const info = FACH.hinweis ? [esc(FACH.hinweis)] : [];
+  if (sichtbar.includes("verknüpft mit")) info.push(`„verknüpft mit“ nennt Begriffe, die du zusammen lernen solltest${FACH.verweis ? "; " + esc(FACH.verweis) : "."}`);
+  if (sichtbar.includes("AP")) info.push(`„AP“: in so vielen Teilaufgaben der ${esc(FACH.pruefung)} kommt der Begriff vor.`);
+  if (sichtbar.includes("Fundstellen") && FACH.fundstellen) info.push(esc(FACH.fundstellen));
+  if (o.kompakt) info.push(`Spalten: Nr. | ${esc(WORT)}${sichtbar.map(x => " | " + x).join("")}.`);
+  if (o.schwelle && o.sonst) info.push(o.schwelle === 1 ? "„Sonstiges“: Begriffe, die in den Abschlussprüfungen nicht vorkommen." : `„Sonstiges“: Begriffe mit weniger als ${o.schwelle} Treffern in den Abschlussprüfungen.`);
+  // Teile ohne Einträge (alles abgewählt bzw. weggekürzt) fallen samt Überschrift weg
+  const teileHtml = o.ms.map(m => tabelleHtml(m, o, sichtbar, o.ms.length > 1)).filter(Boolean);
+  const inhalt = !o.ms.length ? `<p class="leer">Nichts ausgewählt.</p>`
+    : !teileHtml.length ? `<p class="leer">Keine Begriffe ausgewählt.</p>`
+    : teileHtml.map((t, i) => `<section class="teil${o.neueSeite && i ? " neu" : ""}">${t}</section>`).join("\n");
+  const kurz = auswahlKurz(o.ms);
+  const fuss = (`${FACH.titel} ${FACH.kurz} – ${o.unter}`).replace(/["\\]/g, "'");
+  return `<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>${esc(dateiName("pdf").replace(/\.pdf$/, ""))}</title>
+<style>${EXPORT_CSS.replace("__FUSS__", fuss)}${o.kompakt ? KOMPAKT_CSS : ""}</style></head>
+<body><div class="page">
+${o.kopf ? `<div class="kopf"><span>Name: ______________________________</span><span>Klasse: ________</span><span>Datum: ____________</span></div>` : ""}
+<div class="titel"><div><div class="tsub">${esc(FACH.lang)} · ${esc(o.unter)}</div><h1>${esc(FACH.titel)}</h1></div>${kurz ? `<span class="kn">${esc(kurz)}</span>` : ""}</div>
+${info.length ? `<div class="info">${info.join(" ")}</div>` : ""}
+<div class="inhalt">
+${inhalt}
+</div>
+</div></body></html>`;
+}
+
+function exportMd() {
+  const o = opts(), sichtbar = sichtbareSpalten(o);
+  const cell = s => String(s ?? "").replace(/\|/g, "\\|");
+  const kopf = ["#", WORT, ...sichtbar];
+  let md = `# ${FACH.titel} ${FACH.kurz} – ${o.unter}\n\n`;
+  let leer = true;
+  for (const m of o.ms) {
+    const { rows, sonst } = teile(m, o);
+    const sonstZeile = !sonst.length || !o.sonst ? ""
+      : o.sonstErkl ? `**Sonstiges** ${sonstGrund(o)}**:**\n\n` + sonst.map(z => `- **${z.wort}:** ${o.sp["Bedeutung"] === "leer" ? "…" : (z["Bedeutung"] ?? "")}`).join("\n") + "\n\n"
+      : `_Sonstiges ${sonstGrund(o)}: ${sonst.map(z => z.wort).join(" · ")}_\n\n`;
+    if (!rows.length && !sonstZeile) continue;           // leere Teile ohne Überschrift weglassen
+    leer = false;
+    if (o.ms.length > 1) md += `## ${m.id} ${m.titel}\n\n`;
+    if (m.notiz.length) md += m.notiz.join("\n") + "\n\n";
+    if (rows.length) {
+      md += "| " + kopf.join(" | ") + " |\n|" + kopf.map(() => "---").join("|") + "|\n";
+      rows.forEach((z, k) => {
+        md += "| " + [String(k + 1), o.sp[WORT] === "leer" ? " " : cell(z.wort), ...sichtbar.map(s => o.sp[s] === "leer" ? " " : cell(z[s]))].join(" | ") + " |\n";
+      });
+      md += "\n";
+    }
+    md += sonstZeile;
+  }
+  if (leer) md += "_Keine Begriffe ausgewählt._\n";
+  return md;
+}
+
+function download(name, text, typ) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: typ + ";charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("exHtml").onclick = () => download(dateiName("html"), exportHtml(), "text/html");
+$("exMd").onclick = () => download(dateiName("md"), exportMd(), "text/markdown");
+$("exPdf").onclick = () => {
+  // PDF = gedrucktes Export-HTML: im Druckdialog „Als PDF speichern“
+  const f = document.createElement("iframe");
+  f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0";
+  document.body.appendChild(f);
+  f.onload = () => {
+    const titelAlt = document.title;
+    document.title = dateiName("pdf").replace(/\.pdf$/, "");
+    f.contentWindow.focus(); f.contentWindow.print();
+    setTimeout(() => { document.title = titelAlt; f.remove(); }, 1000);
+  };
+  f.srcdoc = exportHtml();
+};
+
+let timer = null;
+function aktualisiere() {
+  const ms = gewaehlteModule();
+  const n = ms.reduce((a, m) => a + gewaehlt(m).length, 0), g = ms.reduce((a, m) => a + m.zeilen.length, 0);
+  $("zaehler").textContent = ms.length ? `${n} von ${g} ausgewählt` + (ms.length > 1 ? ` (${ms.length} ${FACH.einheitMz})` : "") : "";
+  clearTimeout(timer);
+  timer = setTimeout(() => { $("vorschau").srcdoc = exportHtml(); }, 80);
+}
+// Umfang schätzen: Inhalt einspaltig in Spaltenbreite messen, auf Seiten umrechnen
+function schaetzeUmfang(d) {
+  const page = d.querySelector(".page"), inh = d.querySelector(".inhalt");
+  if (!page || !inh) return;
+  const PX_MM = 96 / 25.4, cs = d.defaultView.getComputedStyle(page);
+  const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+  const nutz = 297 * PX_MM - pt - pb;
+  const spalten = parseInt(d.defaultView.getComputedStyle(inh).columnCount) || 1;
+  const alt = inh.getAttribute("style") || "";
+  let hoehe;
+  if (spalten > 1) {
+    const gap = parseFloat(d.defaultView.getComputedStyle(inh).columnGap) || 0;
+    inh.style.columnCount = "1"; inh.style.width = ((inh.clientWidth - gap * (spalten - 1)) / spalten) + "px";
+    hoehe = inh.scrollHeight * 1.11 / spalten;        // Luft für Spaltenumbrüche
+    inh.setAttribute("style", alt);
+  } else hoehe = inh.scrollHeight;
+  const kopf = inh.offsetTop - page.offsetTop - pt;
+  const seiten = Math.max(1, 1 + Math.ceil(Math.max(0, hoehe - (nutz - kopf)) / nutz));
+  const blatt = Math.ceil(seiten / 2);
+  $("umfang").innerHTML = `Umfang (geschätzt): <b>${seiten === 1 ? "1 Seite" : `≈ ${seiten} Seiten`}</b>` +
+    (seiten > 1 ? ` – ${blatt === 1 ? "1 Blatt" : blatt + " Blätter"} beidseitig` : "") +
+    (opts().neueSeite && gewaehlteModule().length > 1 ? " (ohne die erzwungenen Seitenumbrüche)" : "");
+}
+function skaliereVorschau() {
+  const f = $("vorschau"), d = f.contentDocument;
+  if (d && d.body) { d.body.style.zoom = 1; schaetzeUmfang(d); }
+  if (d && d.body) d.body.style.zoom = Math.min(1, (f.clientWidth - 4) / 860);
+}
+$("vorschau").onload = skaliereVorschau;
+window.addEventListener("resize", skaliereVorschau);
+["optKopf", "optSeiten", "optLayout", "optKuerzen", "optSonst"].forEach(id => {
+  const v = lsGet("opt:" + id); if (v !== null && [...$(id).options].some(o => o.value === v)) $(id).value = v;
+  $(id).onchange = () => { lsSet("opt:" + id, $(id).value); sichtbarkeit(); id === "optKuerzen" ? baueListe() : aktualisiere(); };
+});
+function sichtbarkeit() {
+  ["optKuerzen", "optKuerzenL"].forEach(id => $(id).classList.toggle("versteckt", !HAT_AP));
+  ["optSonst", "optSonstL"].forEach(id => $(id).classList.toggle("versteckt", !HAT_AP || $("optKuerzen").value === "0"));
+}
+sichtbarkeit();
+$("optTitel").oninput = aktualisiere;
+
+baueAuswahlbox();
+zeigeAuswahlbox();
+baueListe();
+</script>
+</body>
+</html>

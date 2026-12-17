@@ -1,6 +1,6 @@
 ---
 name: "typora-arbeitsblatt-layout"
-description: "Setzt Antwortfelder (Linien/Kästchen) und Seitenumbrüche in Markdown-Arbeitsblätter und Leistungsnachweise für Typora mit dem pruefung.css-Theme. Nur Layout, kein Inhalt."
+description: "Setzt Antwortfelder (Linien/Kästchen) und Seitenumbrüche in vorhandene Markdown-Leistungsnachweise (Schulaufgabe, Stegreifaufgabe, PL) für Typora mit dem pruefung.css-Theme. Nur Layout, kein Inhalt. Für neue Arbeits-, Merk- und Übungsblätter stattdessen html-arbeitsblatt."
 ---
 
 # Typora-Arbeitsblatt-Layout
@@ -103,7 +103,7 @@ Weitere Regeln:
 ```markdown
 # Titel
 
-Name: ____________________   Klasse: ______   Datum: __________
+<div style="display:flex; align-items:flex-end; gap:0.4em; margin:0.6em 0 1.2em;">Name:<span style="flex:4; height:1.6em; border-bottom:0.5pt solid #000; margin-right:1em;"></span>Klasse:<span style="flex:1; height:1.6em; border-bottom:0.5pt solid #000; margin-right:1em;"></span>Datum:<span style="flex:1.5; height:1.6em; border-bottom:0.5pt solid #000;"></span></div>
 
 ## 1. Buchungssätze
 

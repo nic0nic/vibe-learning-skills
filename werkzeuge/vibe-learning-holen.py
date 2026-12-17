@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Kopiert die Bausteine von vibe learning in den Skill vibe-learning-seite-erstellen (assets/vl/).
+"""Kopiert die Bausteine von vibe learning in den Skill vibe-learning-seite-erstellen (assets/vl/)
+und IT/tools/arbeitsblatt.js in den Skill html-arbeitsblatt (assets/).
 
 Aufruf im Ordner vibe-learning-skills:  python3 werkzeuge/vibe-learning-holen.py [Pfad zu vibe-learning]
 (Standard: ../vibe-learning). Nach Änderungen an lib/, katalog.js, nav.js, sync.js oder scorm.js in vibe learning
@@ -28,6 +29,7 @@ def main():
     for d in DATEIEN:
         (ZIEL / d).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pub / d, ZIEL / d)
+    shutil.copy2(pub / "IT/tools/arbeitsblatt.js", SKILL.parent / "html-arbeitsblatt" / "assets" / "arbeitsblatt.js")
     try:
         stand = subprocess.run(["git", "-C", str(vl), "log", "-1", "--format=%h %cs"], capture_output=True, text=True).stdout.strip()
     except OSError:

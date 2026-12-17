@@ -5,20 +5,23 @@ Skills für [claude.ai](https://claude.ai) für Lehrkräfte an bayerischen Reals
 | Skill | Wofür |
 |---|---|
 | [`vibe-learning-seite-erstellen`](vibe-learning-seite-erstellen/SKILL.md) | Übungen für vibe learning aus den Standardbausteinen: als Aufgaben-JSON für den Editor („Übung erstellen“), als HTML-Datei oder ByCS-Paket direkt im Chat, oder als Pull Request ins Repo. Auch eigene Seiten mit eigener Interaktion (Pull Request dann als „eigener Code“ markiert). Fehlende Aufgabentypen werden als Issue vorgeschlagen. |
-| [`selbstlernheft-html`](selbstlernheft-html/SKILL.md) | Druckfertige Selbstlernhefte (A4, HTML + PDF) mit Infotexten, s/w-Grafiken, Überblickskästen und Lösungsblättern L1…Ln. |
+| [`html-arbeitsblatt`](html-arbeitsblatt/SKILL.md) | **Grundlage für alle Blätter:** Markdown → druckfertiges HTML und PDF mit Lösung. Arbeitsblatt, Merkblatt, Zusammenfassung, Übungsblatt mit Platz oder als Angabe, jedes Fach. |
+| [`selbstlernheft-html`](selbstlernheft-html/SKILL.md) | Selbstlernhefte mit mehreren Kapiteln, Szenario, Arbeitsplan und Lösungsblättern L1…Ln. Braucht `html-arbeitsblatt`. |
+| [`vokabelheft`](vokabelheft/SKILL.md) | Vokabel- und Begriffshefte für jedes Fach: Auswahlseite zum Anklicken und fertige PDF. |
+| [`bwr-ressourcen`](bwr-ressourcen/SKILL.md) | BwR-Belege mit Logo, Buchungssatz, T-Konto, Bilanz, Kalkulation, dazu erfundene Modellunternehmen. Einzeln oder in `html-arbeitsblatt`. |
 | [`bwr-uebungsaufgaben`](bwr-uebungsaufgaben/SKILL.md) | BwR-Übungsaufgaben (Angabe + Lösung) nach ISB-Handreichung: Buchungssätze, Belege, Operatoren, Punkte. |
 | [`bwr-aufgabenstellungen-afb`](bwr-aufgabenstellungen-afb/SKILL.md) | Operationalisierte BwR-Aufgabenstellungen nach Anforderungsbereichen I–III, AP-nah, je Jahrgangsstufe. |
 | [`bwr-bewertung-musterloesung`](bwr-bewertung-musterloesung/SKILL.md) | Punktevergabe, Umfang (1 Punkt ≈ 1 Minute) und Musterlösungen für BwR-Leistungsnachweise. |
 | [`bwr-ap-lehrplan-mapping`](bwr-ap-lehrplan-mapping/SKILL.md) | Ordnet Aufgaben der BwR-Abschlussprüfungen 2023–2025 den Lernbereichen der Jgst. 7–10 zu. |
 | [`it-aufgaben-operationalisieren`](it-aufgaben-operationalisieren/SKILL.md) | Operationalisierte Aufgabenstellungen für IT/Informatik mit rotierenden Operatoren. |
-| [`gruppen-arbeitsblaetter`](gruppen-arbeitsblaetter/SKILL.md) | Arbeitsblätter mit Gruppenvarianten, die beim Austeilen automatisch ausgeglichene Gruppen ergeben. |
+| [`gruppen-arbeitsblaetter`](gruppen-arbeitsblaetter/SKILL.md) | Arbeitsblätter mit Gruppenvarianten, die beim Austeilen automatisch ausgeglichene Gruppen ergeben, als fertiges Druck-PDF. Braucht `html-arbeitsblatt`. |
 | [`praesentation-zu-mkslides`](praesentation-zu-mkslides/SKILL.md) | Wandelt .pdf/.pptx in eine mkslides-`slides.md` mit Bildern, Arbeitsaufträgen und Gruppen-Direktiven um. |
-| [`typora-arbeitsblatt-layout`](typora-arbeitsblatt-layout/SKILL.md) | Setzt Antwortfelder und Seitenumbrüche in Markdown-Arbeitsblätter für Typora (pruefung.css). |
+| [`typora-arbeitsblatt-layout`](typora-arbeitsblatt-layout/SKILL.md) | Setzt Antwortfelder und Seitenumbrüche in Leistungsnachweise für Typora (pruefung.css). |
 
 ## Installieren in claude.ai
 
 1. Dieses Repo als ZIP herunterladen (*Code → Download ZIP*) und entpacken.
-2. Den Ordner des Skills (z. B. `vibe-learning-seite-erstellen`) **für sich** wieder als ZIP packen – im ZIP muss der Ordner mit `SKILL.md` liegen.
+2. Den Ordner des Skills (z. B. `vibe-learning-seite-erstellen`) **für sich** wieder als ZIP packen – im ZIP muss der Ordner mit `SKILL.md` liegen. Alle auf einmal: `python3 werkzeuge/packen.py ZIELORDNER`.
 3. In claude.ai: *Einstellungen → Fähigkeiten* (Capabilities) → Skill hochladen. Dafür muss dort „Code-Ausführung und Dateierstellung“ eingeschaltet sein.
 4. Im Chat einfach schreiben, z. B.: „Erstelle eine Übung für vibe learning zu Abschreibungen, BWR Jahrgangsstufe 9, mit Lückentext und Buchungssatz.“
 
@@ -33,7 +36,7 @@ Wer keine Skills nutzen kann (je nach Tarif), kopiert den Inhalt von `SKILL.md` 
 
 Eigene Seiten (eigener Code über die Bausteine hinaus) gehen als Datei, ByCS-Paket oder Pull Request – direkt oder auf der Webseite über „Eigene Seite mit eigenem Code einreichen“. Solche Pull Requests sind als „⚠️ Eigener Code“ markiert.
 
-**Bausteine aktuell halten:** Der Skill enthält in `assets/vl/` eine Kopie der Bibliotheken von vibe learning. Nach Änderungen dort (lib/, katalog.js, nav.js, sync.js, scorm.js) im Ordner dieses Repos `python3 werkzeuge/vibe-learning-holen.py` laufen lassen und committen; das Skript meldet auch, wenn `DESIGNS` in `scripts/pruefe.py` nicht mehr passt.
+**Bausteine aktuell halten:** Der Skill enthält in `assets/vl/` eine Kopie der Bibliotheken von vibe learning, `html-arbeitsblatt` eine Kopie von `IT/tools/arbeitsblatt.js`. Nach Änderungen dort (lib/, katalog.js, nav.js, sync.js, scorm.js, arbeitsblatt.js) im Ordner dieses Repos `python3 werkzeuge/vibe-learning-holen.py` laufen lassen und committen; das Skript meldet auch, wenn `DESIGNS` in `scripts/pruefe.py` nicht mehr passt.
 
 ## Abschlussprüfungen für `bwr-ap-lehrplan-mapping` ergänzen
 

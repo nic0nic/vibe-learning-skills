@@ -11,9 +11,10 @@ Dieser Skill fasst zusammen, wie Übungsaufgaben für BwR/Rechnungswesen so erst
 
 - **Ein fiktives Unternehmen** für die gesamte Aufgabenreihe (Name, Ort, Branche), damit alle Übungen zusammenhängen und Zahlen wiederverwendet werden können (z. B. Kontodaten einer Person in mehreren Übungen).
 - **Je Übung zwei getrennte Dateien**: `Angabe.md` (was die Schüler bearbeiten) und `Lösung.md` (Lösungsvorschlag mit Punkten). Nie in einer Datei mischen.
+- **Ausnahme fertiges Druckblatt:** Soll ein gestaltetes Übungs- oder Arbeitsblatt als HTML/PDF entstehen, den Skill `html-arbeitsblatt` laden. Dort stehen Angabe und Lösung in einer `.md`, daraus werden zwei getrennte Dateien gebaut. Die inhaltlichen Regeln hier gelten unverändert.
 - **Kontenplan**: Industriekontenrahmen (IKR) in der für bayerische Realschulen zugelassenen Fassung verwenden. Kontonummer **und** Kurzbezeichnung immer gemeinsam angeben (z. B. „4400 VE").
 - **Belege als eigene Dateien**, keine Zahlen nur im Fließtext der Angabe verstecken, wenn ein echtes Dokument sinnvoller ist:
-  - Reale Dokumente (Rechnung, Gutschrift, Kontoauszug, Gehaltsliste, Gebührenbescheid) → als HTML-Datei im Stil eines echten Geschäftsbriefs/Kontoauszugs erstellen. Die Lehrkraft öffnet die Datei im Browser, screenshottet sie und fügt den Screenshot an der markierten Stelle in die Angabe ein.
+  - Reale Dokumente (Rechnung, Gutschrift, Kontoauszug, Gehaltsliste, Gebührenbescheid) → mit dem Skill `bwr-ressourcen` erzeugen (Vorlagen mit Logo, Summen werden berechnet), nicht von Hand in HTML bauen. Für Typora/Word dort einzeln als PNG ausgeben; die Lehrkraft fügt das Bild an der markierten Stelle ein.
   - Diagramme/Schaubilder (z. B. Wirtschaftskreislauf) → als SVG erstellen (Vektorgrafik, verlustfrei druckbar, direkt einfügbar – kein Screenshot nötig).
   - In der Angabe an der richtigen Stelle einen Platzhalter setzen: `*(Beleg X hier einfügen)*`.
   - Eine `TODO_Belege.md` führen: welcher Beleg gehört in welche Angabe-Datei, an welche Aufgabe.
@@ -62,12 +63,12 @@ Vor dem Bepunkten eines Skontoschemas den Skill `bwr-bewertung-musterloesung` la
 
 ## 5. Belege
 
-- **Standard: Beleg als eigene HTML-Datei**, die Lehrkraft macht einen Screenshot und fügt ihn als Bild an der Platzhalterstelle ein (Größe im Dokument frei veränderbar).
-- **Option (nur auf Wunsch): Beleg direkt als HTML in die Angabe eingebettet** (eigene Datei `…_Angabe_Belege_eingebettet.md`, die Fassung mit Platzhaltern bleibt erhalten). Regeln in `references/belege_eingebettet.md`.
-- HTML-Belege im Stil eines echten Dokuments (Briefkopf, Tabelle, Zahlungsbedingungen/Hinweis) – keine verspielte Gestaltung, Belege sollen wie echte Geschäftsdokumente aussehen.
-- Realistische Details verwenden (Rechnungsnummer, IBAN, Steuersatz), aber keine echten Firmen/Personen.
+- **Alle Belege über den Skill `bwr-ressourcen`** (dort `references/bausteine.md`): Claude schreibt nur die Daten, Briefkopf, Logo, Summen und Umsatzsteuer kommen aus der Vorlage.
+- **Angabe für Typora/Word:** Beleg einzeln als HTML und PNG (`bausteine.js beleg.txt -o NN_Beleg_Name`), das Bild an der Platzhalterstelle einfügen.
+- **Druckblatt mit `html-arbeitsblatt`:** Beleg als Block direkt ins Markdown, kein Platzhalter und keine TODO-Liste nötig.
+- Modellunternehmen und Lieferer aus `bwr-ressourcen` verwenden, keine echten Firmen oder Personen.
 - Sachlich korrekt bei Steuerfragen bleiben: hoheitliche Gebühren (z. B. Müllgebühren einer Stadt) sind i. d. R. **nicht** umsatzsteuerpflichtig (Konto 6730 GEB ohne 2600 VORST); Kontoführungsgebühren einer Bank sind Kosten des Geldverkehrs (6750 KGV), nicht „Gebühren" (6730 GEB) – beide Fälle sauber auseinanderhalten, je nachdem, was die Aufgabe abfragen soll.
-- Diagramme (Wirtschaftskreislauf o. Ä.) als SVG: Knoten als Boxen, Pfeile mit Marker-Arrowheads, Kennbuchstaben in kleinen Kreisen an den Pfeilen platzieren. Vor dem Einfügen in die Angabe kurz als PNG rendern und optisch prüfen (Überschneidungen, Lesbarkeit), z. B. mit `cairosvg`.
+- Diagramme (Wirtschaftskreislauf o. Ä.) als SVG: Knoten als Boxen, Pfeile mit Marker-Arrowheads, Kennbuchstaben in kleinen Kreisen an den Pfeilen platzieren. Vor dem Einfügen in die Angabe kurz als PNG rendern und optisch prüfen (Überschneidungen, Lesbarkeit), z. B. mit `rsvg-convert` oder Chromium.
 
 ## 6. Weitere Korrekturprinzipien (Kurzfassung)
 
@@ -106,5 +107,5 @@ Vor dem Formulieren jeder neuen Aufgabe: `references/operatorenkatalog.md` konsu
 4. Buchungssätze: „an", nicht „/"; Konto+Betrag als Block; Punktzahl als „(N)" am Zeilenende in der Lösung.
 5. Skontoschema-Punkte nach `bwr-bewertung-musterloesung`, `punktevergabe_grundregeln.md` Abschnitt 7.1.
 6. Nebenrechnung vorhanden, wo laut `references/korrekturprinzipien.md` Pflicht.
-7. Belege: HTML für Screenshot-Dokumente (eingebettet nur auf Wunsch), SVG für Diagramme; TODO-Liste aktuell; steuerliche Behandlung des Belegs sachlich korrekt.
+7. Belege mit `bwr-ressourcen` erzeugt, SVG für Diagramme; Platzhalter und TODO-Liste stimmen (nur bei Typora/Word); steuerliche Behandlung des Belegs sachlich korrekt.
 8. Gesamtpunktzahl der Lösung ist die Summe der tatsächlich vergebenen Teilpunkte (nach jeder inhaltlichen Änderung neu prüfen).

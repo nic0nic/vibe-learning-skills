@@ -43,6 +43,9 @@ gerendeten Seiten zu exportieren.
 - **Ist die Aufgabenstellung erkennbar Gruppenarbeit** (mehrere Themen
   parallel, "in eurer Gruppe", "jede Gruppe bearbeitet...")? -> zusätzlich
   GRUPPEN-Direktive, Abschnitt 5 der Vorlage.
+- **Nennt der Arbeitsauftrag eine Bearbeitungszeit** ("10 Min.", "Zeit: 15
+  Minuten", Uhr-Symbol mit Zeitangabe)? -> COUNTDOWN-Direktive in die
+  Arbeitsauftrag-Box, Abschnitt 5a der Vorlage.
 
 Bei Unsicherheit lieber als normale Inhaltsfolie behandeln und den Nutzer
 am Ende kurz auf die Unsicherheit hinweisen, statt zu raten.
@@ -100,3 +103,38 @@ funktioniert (`slides.md` + `assets/` auf gleicher Ebene).
   (Platzhalter `"KLASSE_ANPASSEN"`) und `seed`/`gruppen`/`namen` bei Bedarf
   angepasst werden können.
 - Dass Bildzuschnitte (falls gemacht) stichprobenartig geprüft werden sollten.
+- Welche Arbeitsaufträge einen COUNTDOWN bekommen haben (mit Zeit), und dass
+  weitere per `<!-- COUNTDOWN: <min> -->` ergänzt werden können.
+
+## Nachtrag zu references/vorlage.md — Abschnitt 5a: COUNTDOWN-Direktive
+
+(Gilt zusätzlich zur Vorlage, bis diese aktualisiert ist.)
+
+Wird von `build_stunde.py` durch einen klickbaren Countdown ersetzt
+(Klick = Start/Pause, ↺ = Reset, rot in der letzten Minute, "Zeit um!" +
+Signalton bei Ablauf). Platzierung IMMER direkt nach dem öffnenden
+`<div class="arbeitsauftrag">`, mit Leerzeilen davor und danach — dann sitzt
+der Countdown oben rechts in der gelben Box:
+
+```html
+<div class="arbeitsauftrag">
+
+<!-- COUNTDOWN: 10 -->
+
+## Arbeitsauftrag :bust_in_silhouette:
+
+<Aufgabenstellung>
+
+</div>
+```
+
+Syntax:
+- `<!-- COUNTDOWN: 10 -->` -> 10 Minuten
+- `<!-- COUNTDOWN: 7:30 -->` -> 7 Min 30 s
+- `<!-- COUNTDOWN: {"zeit": "15", "ton": false} -->` -> ohne Signalton
+
+Regeln:
+- NUR setzen, wenn die Quelle eine Zeitangabe für den Auftrag enthält; Zeit
+  daraus übernehmen. Keine Zeit raten.
+- Die Zeitangabe im Aufgabentext darf stehen bleiben.
+- Kombinierbar mit GRUPPEN-Direktive (die bleibt wie gehabt nach der Box).
