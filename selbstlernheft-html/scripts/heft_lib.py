@@ -65,8 +65,8 @@ def ueb(nr, titel, inner):
     """Eingerahmter Merkteil mit Lücken (a(...)). Landet auf dem Lösungsblatt."""
     return lsg(nr, f'<div class="ueb"><div class="uebt">ÜBERBLICK · {titel} <span>– ergänze die Lücken</span></div>{inner}</div>')
 
-def alltag(titel, inner, label='AUS DEM ALLTAG'):
-    """Nur bei echtem Alltagsbezug 'AUS DEM ALLTAG', sonst label='BEISPIEL'."""
+def alltag(titel, inner, label='ALLTAGSBEZUG'):
+    """Nur bei echtem Alltagsbezug 'ALLTAGSBEZUG', sonst label='BEISPIEL'."""
     return f'<div class="alltag"><div class="allt">{label} · {titel}</div>{inner}</div>'
 
 def beispiel(titel, inner):
@@ -140,7 +140,7 @@ def titelseite(fach_zeile, titel, logo_svg, auftrag_html, steckbrief, titel_dict
 <div class="block">✎ Bearbeite alle Aufgaben auf einem <b>eigenen Blockblatt</b> (Aufgabennummer davor schreiben). <b>Ausnahme:</b> Lücken, Tabellen und Kästchen, die im Heft vorgegeben sind, füllst du direkt im Heft aus.</div>
 <div class="legende">
 <div><span class="mini mi">INFO</span> Lies den Text genau und markiere Fachbegriffe.</div>
-<div><span class="mini ma">ALLTAG</span> Vergleich mit dem echten Leben – hilft beim Verstehen.</div>
+<div><span class="mini ma">ALLTAGSBEZUG</span> Vergleich mit dem echten Leben – hilft beim Verstehen.</div>
 <div><span class="mini mu">ÜBERBLICK</span> Ergänze die Lücken. Das ist dein Merkkasten zum Lernen.</div>
 <div><span class="mini mk">✎ AUFGABEN</span> Bearbeite sie selbstständig auf deinem Blockblatt.</div>
 <div><span class="mini mc">✔ L1</span> Hole dir das Lösungsblatt, vergleiche und korrigiere.</div>{legende_extra}

@@ -12,8 +12,8 @@
  *   --nur schueler|loesung
  *   --vorschau        PNG je Seite nach vorschau/ (zum Ansehen)
  *   --kein-pdf        nur HTML
- *   --skin ORDNER     eigenes Aussehen: ORDNER/skin.css (oder eine .css-Datei) kommt nach dem Grund-CSS; Schriften und
- *                     Bilder darin (url(...)) werden eingebettet. Auch „skin: ordner“ im Vorspann (relativ zur .md).
+ *   --skin NAME       Aussehen: lehrbuch, klar, freundlich, technik (ohne Angabe: Standard), überschreibt „skin:“ im Vorspann.
+ *                     Auch ein Ordner mit skin.css (Schriften und Bilder darin werden eingebettet), relativ zur .md.
  *   --mit DATEI.js    Bausteine für ```name-Blöcke; bwr-ressourcen wird sonst automatisch gesucht
  *   --nacheinander    Fassungen nacheinander statt gleichzeitig bauen (schont schwache Rechner)
  *   -o ORDNER         Ausgabeordner (Standard: Ordner der Markdown-Datei)
@@ -28,6 +28,7 @@ const {execFile, execFileSync} = require('child_process');
 const {pathToFileURL} = require('url');
 global.window = global.window || {};
 require('../assets/arbeitsblatt.js');
+if (fs.existsSync(path.join(__dirname, '../assets/arbeitsblatt-skins.js'))) require('../assets/arbeitsblatt-skins.js');   // Skins lehrbuch, klar …
 const AB = global.window.Arbeitsblatt;
 
 class Fehler extends Error {}
@@ -214,10 +215,14 @@ async function blatt(text, ordner, modus, o = {}) {
   const b = bausteineEinsetzen(text.replace(/\r\n?/g, '\n'), o);
   const doc = AB.lesen(b.md);
   if (o.format) doc.meta.format = o.format;
+  if (o.skin) doc.meta.skin = o.skin;
   let html = bilder(AB.seite(doc, modus, {}), ordner);
   if (b.css) html = html.replace('</style>', () => b.css + '</style>');
-  const skin = o.skin ? path.resolve(o.skin) : doc.meta.skin ? path.resolve(ordner, doc.meta.skin) : null;
-  if (skin) html = html.replace('</style>', () => skinCss(skin) + '</style>');
+  const skin = !AB.skinBekannt(doc) ? (o.skin ? path.resolve(o.skin) : path.resolve(ordner, doc.meta.skin)) : null;
+  if (skin) {
+    if (!fs.existsSync(skin)) throw new Fehler(`Skin „${o.skin || doc.meta.skin}“ gibt es nicht. Vorhanden: standard, ${AB.SKINS().map(x => x.id).join(', ')} oder ein Ordner mit skin.css.`);
+    html = html.replace('</style>', () => skinCss(skin) + '</style>');
+  }
   typFehler(html, text);
   const hatLsg = /class="[^"]*(?<![\w-])(a|at|lsg|nur-lsg)(?![\w-])/.test(html.slice(html.indexOf('<body')));
   if (!chromium()) return {html, seiten: null, zuGross: [], hatLsg};

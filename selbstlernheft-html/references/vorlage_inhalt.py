@@ -19,7 +19,7 @@ def inhalt():
         TITEL))
 
     page(kap(1, TITEL[1])
-         + alltag('Taschengeld', '<p>Echter Alltagsvergleich – nur dann „Aus dem Alltag“, sonst beispiel(...).</p>')
+         + alltag('Taschengeld', '<p>Echter Alltagsvergleich – nur dann „Alltagsbezug“, sonst beispiel(...).</p>')
          + info('<p>Längerer Infotext mit <b>Fachbegriffen</b> …</p><p>Zweiter Absatz …</p>', cols=True)
          + fig(S.svg(S.box(20, 20, 200, 60, 'Kasten A', 'Unterzeile') + S.pfeil(222, 50, 398, 50, 'Beziehung')
                      + S.box(400, 20, 200, 60, 'Kasten B', fill='url(#§h)'), 620, 100))

@@ -22,6 +22,20 @@ Der Auftrag im Chat hat immer Vorrang. Sonst gilt:
 
 **Zwischenformen nur, wenn es im Chat steht** (z. B. Angabe, aber Aufgabe 2 mit leeren T-Konten auf dem Blatt). Platz wird je Aufgabe gesetzt, das geht also einfach. Nicht von sich aus mischen und nicht danach fragen.
 
+## Aussehen (Skin)
+
+**Ohne Angabe gilt das Standard-Aussehen. Nie von sich aus einen Skin setzen**, nur wenn die Lehrkraft einen nennt oder ein Aussehen beschreibt, das klar zu einem passt:
+
+| `skin:` | Aussehen | passt für |
+|---|---|---|
+| (keiner) | Standard | alles |
+| `lehrbuch` | Serifenschrift, Buchsatz-Tabellen, ruhig | Zusammenfassungen, Merkblätter, viel Text |
+| `klar` | modern, viel Weißraum, Nummern in eigener Spalte | Klasse 9/10, Prüfungsvorbereitung |
+| `freundlich` | runde Kästen mit Symbolen, größere Schrift | Klasse 5–7, Förderunterricht |
+| `technik` | Terminal-Titel, Reiter, Monospace | IT |
+
+Der Skin ändert nur das Aussehen: gleiches Markdown, gleiche Linienabstände, Lösung blau.
+
 ## Ablauf
 
 1. **Inhalt klären**, nur was fehlt und sich nicht vernünftig annehmen lässt.
@@ -74,7 +88,7 @@ Viele Konten werden geknackt, weil das Passwort zu **kurz** ist.
 | `--heft` | zusätzlich Lösungsblätter L1…Ln (Skill `selbstlernheft-html`) |
 | `--vorschau` | PNG je Seite |
 | `--kein-pdf` | nur HTML |
-| `--skin ORDNER` | anderes Aussehen (`ORDNER/skin.css`, Schriften werden eingebettet), auch `skin:` im Vorspann |
+| `--skin NAME` | Aussehen `lehrbuch`, `klar`, `freundlich`, `technik` (auch `skin:` im Vorspann), siehe unten |
 | `--nacheinander` | Fassungen nacheinander bauen (schwacher Rechner) |
 | `-o ORDNER` | anderer Zielordner |
 

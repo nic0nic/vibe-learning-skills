@@ -16,7 +16,7 @@
 
 **Aufbau**
 - Alles schwarz-weiß druckbar: Grau und Schraffur statt Farbe, kein Punktraster hinter Text. Nur die Lösung ist blau.
-- „Aus dem Alltag“ nur bei echtem Bezug zum Leben der Schüler (Handyvertrag, Kino, Moped), sonst „Beispiel“.
+- „Alltagsbezug“ (`[!ALLTAG]`) nur bei echtem Bezug zum Leben der Schüler (Handyvertrag, Kino, Moped), sonst „Beispiel“.
 - Lieber eine Grafik als ein langer Absatz. Beschriftungen dürfen sich nicht überlappen oder abgeschnitten sein.
 - Keine Notizfelder und keine leeren Flächen bei Aufgaben, die im Heft bearbeitet werden. Lieber eine Seite weniger.
 - Begriffsliste oder Beispiel darf die Lösung nicht verraten. Werte, die Schüler berechnen können, nicht vorgeben.

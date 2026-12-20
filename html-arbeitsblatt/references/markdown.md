@@ -10,7 +10,7 @@ kopf: nein                      ohne Name/Klasse/Datum
 nummern: nein                   Kapitel ohne Nummernkreis (kurze Blätter)
 format: a5                      Standard a4
 logo: bilder/logo.svg           rechts neben dem Titel
-skin: ../Skins/klar             anderes Aussehen (Ordner mit skin.css)
+skin: klar                      Aussehen: lehrbuch, klar, freundlich, technik (ohne Angabe Standard)
 ---
 ```
 
@@ -35,7 +35,7 @@ skin: ../Skins/klar             anderes Aussehen (Ordner mit skin.css)
 | `MERKE` / `UEBERBLICK` | gerahmter Merkteil; „ergänze die Lücken“ erscheint nur, wenn Lücken darin sind |
 | `AUFGABEN` | nummerierte Aufgaben mit Lösungen |
 | `MATERIAL` | Beleg, Tabelle, Text als Grundlage |
-| `ALLTAG` / `BEISPIEL` | Vergleich aus dem Alltag der Schüler / sonstiges Beispiel |
+| `ALLTAG` / `BEISPIEL` | Kasten „Alltagsbezug“: Vergleich aus dem Alltag der Schüler / sonstiges Beispiel |
 | `FORMEL` | hervorgehobene Formel |
 | `HINWEIS`, `AUFTRAG`, `INFO` | Hinweis, Szenario, Infotext |
 | `PLAN`, `LEGENDE`, `CHECK` | Arbeitsplan, Legende, „Vergleiche mit Ln“ (nur Hefte) |
