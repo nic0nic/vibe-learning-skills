@@ -15,6 +15,7 @@
  *   --skin ORDNER     eigenes Aussehen: ORDNER/skin.css (oder eine .css-Datei) kommt nach dem Grund-CSS; Schriften und
  *                     Bilder darin (url(...)) werden eingebettet. Auch „skin: ordner“ im Vorspann (relativ zur .md).
  *   --mit DATEI.js    Bausteine für ```name-Blöcke; bwr-ressourcen wird sonst automatisch gesucht
+ *   --nacheinander    Fassungen nacheinander statt gleichzeitig bauen (schont schwache Rechner)
  *   -o ORDNER         Ausgabeordner (Standard: Ordner der Markdown-Datei)
  *
  * Die HTML-Dateien sind fertig umbrochen und in sich geschlossen (CSS, Bilder, SVG eingebettet, kein Skript).
@@ -236,12 +237,13 @@ async function baue(datei, o) {
   if (o.nur !== 'loesung') teile.push(['s', name]);
   if (o.nur !== 'schueler') teile.push(['l', name + '_Loesung']);
   if (o.heft) teile.push(['lb', name + '_Loesungsblaetter']);
-  let fertig = await Promise.all(teile.map(async ([m, n]) => ({m, n, ...await blatt(text, ordner, m, o)})));
+  const alle = (liste, fn) => o.nacheinander ? liste.reduce((p, x) => p.then(async r => [...r, await fn(x)]), Promise.resolve([])) : Promise.all(liste.map(fn));
+  let fertig = await alle(teile, async ([m, n]) => ({m, n, ...await blatt(text, ordner, m, o)}));
   fertig = fertig.filter(f => f.m === 's' || f.hatLsg);
   if (o.bogen && chromium()) for (const f of [...fertig]) if (f.m !== 'lb') fertig.push({m: 'b', n: `${f.n}_${o.bogen}auf1`, html: bogen(f.html, o.bogen), seiten: Math.ceil(f.seiten / o.bogen), zuGross: []});
   fs.mkdirSync(path.join(ziel, 'html'), {recursive: true});
   let schlecht = false;
-  await Promise.all(fertig.map(async f => {
+  await alle(fertig, async f => {
     f.datei = path.join(ziel, 'html', f.n + '.html');
     fs.writeFileSync(f.datei, f.html);
     if (o.pdf && chromium()) {
@@ -256,7 +258,7 @@ async function baue(datei, o) {
         execFileSync('pdftoppm', ['-png', '-r', '80', pdf, path.join(v, f.n)]);
       }
     }
-  }));
+  });
   for (const f of fertig) {
     console.log(`${path.relative(process.cwd(), f.datei)}: ${f.seiten === null ? 'Seitenzahl unbekannt' : f.seiten + (f.seiten === 1 ? ' Seite' : ' Seiten')}, Überlauf: ${f.zuGross.length ? f.zuGross.join(' | ') : 'keiner'}`);
     if (f.zuGross.length) schlecht = true;
@@ -279,6 +281,7 @@ function optionen(argv) {
     else if (a === '--nur') { o.nur = wert(i++); if (!['schueler', 'loesung'].includes(o.nur)) throw new Fehler('--nur schueler oder loesung'); }
     else if (a === '--mit') o.mit = wert(i++);
     else if (a === '--skin') o.skin = wert(i++);
+    else if (a === '--nacheinander') o.nacheinander = true;
     else if (a === '-o') o.o = wert(i++);
     else if (a.startsWith('-')) throw new Fehler('Unbekannte Option ' + a);
     else o.dateien.push(a);

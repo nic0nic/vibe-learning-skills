@@ -75,6 +75,7 @@ Viele Konten werden geknackt, weil das Passwort zu **kurz** ist.
 | `--vorschau` | PNG je Seite |
 | `--kein-pdf` | nur HTML |
 | `--skin ORDNER` | anderes Aussehen (`ORDNER/skin.css`, Schriften werden eingebettet), auch `skin:` im Vorspann |
+| `--nacheinander` | Fassungen nacheinander bauen (schwacher Rechner) |
 | `-o ORDNER` | anderer Zielordner |
 
 Mehrere `.md` in einem Aufruf werden gleichzeitig gebaut. Nötig: Node ab 18 und Chromium/Chrome (`CHROMIUM=Pfad`, falls nicht gefunden), für die Vorschau `pdftoppm`.
