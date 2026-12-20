@@ -74,6 +74,7 @@ Viele Konten werden geknackt, weil das Passwort zu **kurz** ist.
 | `--heft` | zusätzlich Lösungsblätter L1…Ln (Skill `selbstlernheft-html`) |
 | `--vorschau` | PNG je Seite |
 | `--kein-pdf` | nur HTML |
+| `--skin ORDNER` | anderes Aussehen (`ORDNER/skin.css`, Schriften werden eingebettet), auch `skin:` im Vorspann |
 | `-o ORDNER` | anderer Zielordner |
 
 Mehrere `.md` in einem Aufruf werden gleichzeitig gebaut. Nötig: Node ab 18 und Chromium/Chrome (`CHROMIUM=Pfad`, falls nicht gefunden), für die Vorschau `pdftoppm`.

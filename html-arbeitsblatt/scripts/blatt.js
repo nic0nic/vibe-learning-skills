@@ -12,6 +12,8 @@
  *   --nur schueler|loesung
  *   --vorschau        PNG je Seite nach vorschau/ (zum Ansehen)
  *   --kein-pdf        nur HTML
+ *   --skin ORDNER     eigenes Aussehen: ORDNER/skin.css (oder eine .css-Datei) kommt nach dem Grund-CSS; Schriften und
+ *                     Bilder darin (url(...)) werden eingebettet. Auch „skin: ordner“ im Vorspann (relativ zur .md).
  *   --mit DATEI.js    Bausteine für ```name-Blöcke; bwr-ressourcen wird sonst automatisch gesucht
  *   -o ORDNER         Ausgabeordner (Standard: Ordner der Markdown-Datei)
  *
@@ -145,6 +147,24 @@ function bausteineEinsetzen(md, o) {
   return {md: out.join('\n'), css: modul ? modul.CSS : ''};
 }
 
+/* ---------- Skin: eigenes CSS nach dem Grund-CSS ---------- */
+const SKIN_MIME = {woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg'};
+const skinCache = {};
+function skinCss(ort) {
+  if (skinCache[ort]) return skinCache[ort];
+  const datei = fs.existsSync(ort) && fs.statSync(ort).isDirectory() ? path.join(ort, 'skin.css') : ort;
+  if (!fs.existsSync(datei)) throw new Fehler(`Skin nicht gefunden: ${datei}`);
+  const dir = path.dirname(datei);
+  const css = fs.readFileSync(datei, 'utf8').replace(/url\((['"]?)([^'")]+)\1\)/g, (x, q, u) => {
+    if (/^(data:|https?:|#)/.test(u)) return x;
+    const f = path.resolve(dir, u), e = path.extname(f).slice(1).toLowerCase();
+    if (!fs.existsSync(f)) throw new Fehler(`Skin ${datei}: Datei fehlt: ${u}`);
+    if (!SKIN_MIME[e]) throw new Fehler(`Skin ${datei}: Dateityp .${e} geht nicht: ${u}`);
+    return `url(data:${SKIN_MIME[e]};base64,${fs.readFileSync(f).toString('base64')})`;
+  });
+  return (skinCache[ort] = '\n/* Skin ' + path.basename(dir) + ' */\n' + css);
+}
+
 /* ---------- Bogen: mehrere Seiten auf ein A4-Blatt ---------- */
 /** html: fertig umbrochenes Blatt. folge: Liste von Seitennummern (ab 0) oder null = leer; Standard: der Reihe nach. */
 function bogen(html, n, folge, zusatz) {
@@ -195,6 +215,8 @@ async function blatt(text, ordner, modus, o = {}) {
   if (o.format) doc.meta.format = o.format;
   let html = bilder(AB.seite(doc, modus, {}), ordner);
   if (b.css) html = html.replace('</style>', () => b.css + '</style>');
+  const skin = o.skin ? path.resolve(o.skin) : doc.meta.skin ? path.resolve(ordner, doc.meta.skin) : null;
+  if (skin) html = html.replace('</style>', () => skinCss(skin) + '</style>');
   typFehler(html, text);
   const hatLsg = /class="[^"]*(?<![\w-])(a|at|lsg|nur-lsg)(?![\w-])/.test(html.slice(html.indexOf('<body')));
   if (!chromium()) return {html, seiten: null, zuGross: [], hatLsg};
@@ -256,6 +278,7 @@ function optionen(argv) {
     else if (a === '--bogen') { o.bogen = +wert(i++); if (![2, 4].includes(o.bogen)) throw new Fehler('--bogen 2 oder 4'); }
     else if (a === '--nur') { o.nur = wert(i++); if (!['schueler', 'loesung'].includes(o.nur)) throw new Fehler('--nur schueler oder loesung'); }
     else if (a === '--mit') o.mit = wert(i++);
+    else if (a === '--skin') o.skin = wert(i++);
     else if (a === '-o') o.o = wert(i++);
     else if (a.startsWith('-')) throw new Fehler('Unbekannte Option ' + a);
     else o.dateien.push(a);

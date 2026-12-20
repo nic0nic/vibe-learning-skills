@@ -10,6 +10,7 @@ kopf: nein                      ohne Name/Klasse/Datum
 nummern: nein                   Kapitel ohne Nummernkreis (kurze Blätter)
 format: a5                      Standard a4
 logo: bilder/logo.svg           rechts neben dem Titel
+skin: ../Skins/klar             anderes Aussehen (Ordner mit skin.css)
 ---
 ```
 
