@@ -33,7 +33,7 @@ Der Auftrag im Chat hat immer Vorrang. Sonst gilt:
 | `klar` | modern, viel Weißraum, Nummern in eigener Spalte | Klasse 9/10, Prüfungsvorbereitung |
 | `freundlich` | runde Kästen mit Symbolen, größere Schrift | Klasse 5–7, Förderunterricht |
 | `technik` | Terminal-Titel, Reiter, Monospace | IT |
-| `arbeitsblatt` | wie die bekannten AK-Bikes-Arbeitsblätter: Seitenrahmen, grauer Namensbalken, Titel in Plakatschrift, Blocksatz, Situationskästen | BwR, wenn dieser Look gewünscht ist |
+| `klassik_ab` (auch „Klassik AB“, „Klassik Arbeitsblatt“) | wie die bekannten AK-Bikes-Arbeitsblätter: Seitenrahmen, grauer Namensbalken, Titel in Plakatschrift, Blocksatz, Situationskästen | BwR, wenn dieser Look gewünscht ist |
 
 Der Skin ändert nur das Aussehen: gleiches Markdown, gleiche Linienabstände, Lösung blau.
 
@@ -89,7 +89,7 @@ Viele Konten werden geknackt, weil das Passwort zu **kurz** ist.
 | `--heft` | zusätzlich Lösungsblätter L1…Ln (Skill `selbstlernheft-html`) |
 | `--vorschau` | PNG je Seite |
 | `--kein-pdf` | nur HTML |
-| `--skin NAME` | Aussehen `lehrbuch`, `klar`, `freundlich`, `technik`, `arbeitsblatt` (auch `skin:` im Vorspann), siehe unten |
+| `--skin NAME` | Aussehen `lehrbuch`, `klar`, `freundlich`, `technik`, `klassik_ab` (auch `skin:` im Vorspann), siehe unten |
 | `--nacheinander` | Fassungen nacheinander bauen (schwacher Rechner) |
 | `-o ORDNER` | anderer Zielordner |
 
