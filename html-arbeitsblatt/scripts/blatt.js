@@ -12,7 +12,7 @@
  *   --nur schueler|loesung
  *   --vorschau        PNG je Seite nach vorschau/ (zum Ansehen)
  *   --kein-pdf        nur HTML
- *   --skin NAME       Aussehen: lehrbuch, klar, freundlich, technik (ohne Angabe: Standard), überschreibt „skin:“ im Vorspann.
+ *   --skin NAME       Aussehen: lehrbuch, klar, freundlich, technik, akbikes (ohne Angabe: Standard), überschreibt „skin:“ im Vorspann.
  *                     Auch ein Ordner mit skin.css (Schriften und Bilder darin werden eingebettet), relativ zur .md.
  *   --mit DATEI.js    Bausteine für ```name-Blöcke; bwr-ressourcen wird sonst automatisch gesucht
  *   --nacheinander    Fassungen nacheinander statt gleichzeitig bauen (schont schwache Rechner)
