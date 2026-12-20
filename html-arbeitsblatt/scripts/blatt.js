@@ -173,6 +173,20 @@ function seitenAus(html) {
   return out;
 }
 
+/** Fehler in Aufgabentypen (```kreuzwort …) stehen rot im Blatt; hier brechen sie den Bau mit Zeilennummer ab. */
+function typFehler(html, text) {
+  const z = text.replace(/\r\n?/g, '\n').split('\n'), out = [];
+  const ent = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const ohne = l => l.replace(/^[\s>]*/, '').trim();
+  for (const m of html.matchAll(/<div class="typfehler" data-typ="([^"]*)" data-zeile="(\d*)" data-erste="([^"]*)" data-meldung="([^"]*)">/g)) {
+    const [typ, zeile, erste, meldung] = [m[1], m[2], m[3], m[4]].map(ent);
+    const kopf = new RegExp('^(```|~~~)\\s*' + typ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s|$)');
+    const nr = z.findIndex((l, i) => kopf.test(ohne(l)) && (erste ? (z.slice(i + 1).find(ohne) || '').includes(erste) : /^(```|~~~)$/.test(ohne(z[i + 1] || ''))));
+    out.push(`${nr < 0 ? '' : `Zeile ${nr + 1 + (+zeile || 0)} `}(\`\`\`${typ}): ${meldung}`);
+  }
+  if (out.length) throw new Fehler([...new Set(out)].join('\n'));
+}
+
 /* ---------- Blatt ---------- */
 /** modus 's' | 'l' | 'lb' → {html, seiten, zuGross: [Beschreibung]} */
 async function blatt(text, ordner, modus, o = {}) {
@@ -181,7 +195,8 @@ async function blatt(text, ordner, modus, o = {}) {
   if (o.format) doc.meta.format = o.format;
   let html = bilder(AB.seite(doc, modus, {}), ordner);
   if (b.css) html = html.replace('</style>', () => b.css + '</style>');
-  const hatLsg = /class="(a|a lang|at)"|class="[^"]*\b(lsg|nur-lsg)\b/.test(html.slice(html.indexOf('<body')));
+  typFehler(html, text);
+  const hatLsg = /class="[^"]*(?<![\w-])(a|at|lsg|nur-lsg)(?![\w-])/.test(html.slice(html.indexOf('<body')));
   if (!chromium()) return {html, seiten: null, zuGross: [], hatLsg};
   html = await umbrechen(html);
   const nr = /data-zugross="([^"]*)"/.exec(html)[1].split(',').filter(Boolean).map(Number);

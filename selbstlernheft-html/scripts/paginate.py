@@ -7,9 +7,20 @@ from playwright.sync_api import sync_playwright
 
 JS = r'''
 (fuss) => {
-  document.querySelectorAll('tr').forEach(tr=>{const z=[...tr.querySelectorAll('.zl')]; if(!z.length) return;
-    const mm=3.7795; let h=Math.max(...z.map(e=>e.getBoundingClientRect().height)); h=Math.ceil(h/(6*mm)-0.05)*6*mm;
-    z.forEach(e=>e.style.minHeight=h+'px');});
+  // Schreiblinien als SVG in mm (wie arbeitsblatt.js im Skill html-arbeitsblatt): Linien 7,5 mm (1,5 mm über dem
+  // Zeilenende), Kästchen 5 mm mit Rand ringsum, Tabellenzeilen 6 mm (letzte Linie = Zellrand). Nicht auf Lösungsblättern.
+  const mm=96/25.4, r2=x=>Math.round(x*100)/100;
+  const svg=(el,W,H,d,farbe,dicke)=>el.insertAdjacentHTML('afterbegin',`<svg class="lin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r2(W)} ${r2(H)}" style="width:${r2(W)}mm;height:${r2(H)}mm" aria-hidden="true"><path d="${d}" fill="none" stroke="${farbe}" stroke-width="${dicke}"/></svg>`);
+  document.querySelectorAll('.ab,.karo').forEach(e=>{ if(e.closest('.lsheet')) return;
+    const karo=e.classList.contains('karo'), P=karo?5:7.5, H=Math.max(1,Math.round(e.getBoundingClientRect().height/mm/P))*P;
+    e.style.height=H+'mm'; let W=e.getBoundingClientRect().width/mm, d='';
+    if(karo){ W=Math.max(1,Math.floor(W/5+0.02))*5; e.style.width=W+'mm';
+      for(let y=0;y<=H+0.01;y+=5) d+=`M0 ${y}H${r2(W)}`; for(let x=0;x<=W+0.01;x+=5) d+=`M${x} 0V${H}`; svg(e,W,H,d,'#9a9a9a',0.18); }
+    else { for(let y=P-1.5;y<=H+0.01;y+=P) d+=`M0 ${r2(y)}H${r2(W)}`; svg(e,W,H,d,'#7a7a7a',0.25); } });
+  document.querySelectorAll('tr').forEach(tr=>{const z=[...tr.querySelectorAll(':scope > td > .zl')]; if(!z.length) return;
+    let h=Math.max(12*mm,...z.map(e=>e.getBoundingClientRect().height)); const n=Math.max(2,Math.ceil(h/(6*mm)-0.05)), H=n*6;
+    z.forEach(e=>{ e.style.minHeight=H+'mm'; if(e.closest('.lsheet')) return; const W=e.getBoundingClientRect().width/mm; let d='';
+      for(let k=1;k<n;k++) d+=`M0 ${k*6}H${r2(W)}`; svg(e,W,H,d,'#8a8a8a',0.22); });});
   const old=[...document.querySelectorAll('body > .page')];
   const hasTitle = !!old[0].querySelector('.titel');
   const blocks=[];

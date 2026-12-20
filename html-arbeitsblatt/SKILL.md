@@ -17,6 +17,7 @@ Der Auftrag im Chat hat immer Vorrang. Sonst gilt:
 | **Merkblatt** | kurze Info, Merkkästen mit Lücken (auf Ansage ohne Lücken) | nur die Lücken |
 | **Arbeitsblatt** | Info, Material, Merkkasten, Aufgaben | `[[linien n]]` / `[[karo n]]` unter den Aufgaben |
 | **Übungsblatt mit Platz** | Material und Aufgaben | Kästchen zum Rechnen, Linien zum Schreiben |
+| **Übungsblatt mit Rätseln** | Kreuzworträtsel, Suchsel, Zuordnen, Lückentext … (`references/aufgabentypen.md`) | direkt auf dem Blatt |
 | **Übungsblatt als Angabe** | nur Material und Aufgaben | keiner, Bearbeitung im Heft |
 
 **Zwischenformen nur, wenn es im Chat steht** (z. B. Angabe, aber Aufgabe 2 mit leeren T-Konten auf dem Blatt). Platz wird je Aufgabe gesetzt, das geht also einfach. Nicht von sich aus mischen und nicht danach fragen.
@@ -24,7 +25,7 @@ Der Auftrag im Chat hat immer Vorrang. Sonst gilt:
 ## Ablauf
 
 1. **Inhalt klären**, nur was fehlt und sich nicht vernünftig annehmen lässt.
-2. Beim ersten Blatt einer Sitzung `references/markdown.md` (Schreibweise) und `references/gestaltung.md` (Regeln der Lehrkraft) lesen.
+2. Beim ersten Blatt einer Sitzung `references/markdown.md` (Schreibweise) und `references/gestaltung.md` (Regeln der Lehrkraft) lesen. Für Ankreuzen, Richtig/falsch, Fehlertext, Zuordnen, Sortieren, Reihenfolge, Lückentext mit Wortspeicher, Markieren, Kreuzworträtsel, Suchsel, Silbenrätsel, Lernkarten und Bild beschriften gibt es fertige Aufgabentypen (` ```ankreuzen ` …): `references/aufgabentypen.md`.
 3. `<Name>/<Name>.md` schreiben, Schaubilder als `bilder/*.svg`. Zahlen nachrechnen.
 4. Bauen: `node <skill>/scripts/blatt.js <Name>/<Name>.md --vorschau`
 5. **Prüfen:** Überlauf muss „keiner“ sein. Die PNG aus `vorschau/` ansehen (Lösung genügt meist, sie enthält alles): Umbrüche, fast leere letzte Seite, abgeschnittene Grafiken. Danach `vorschau/` löschen.

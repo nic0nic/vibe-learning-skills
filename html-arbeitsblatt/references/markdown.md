@@ -68,6 +68,10 @@ Die Lösungstexte stehen in der Schülerfassung auch nicht versteckt, sie kann a
 
 Einrückung: drei Leerzeichen nach `>`. Unteraufgaben, Tabellen, Bilder und Blöcke stehen ebenso eingerückt. `\` am Zeilenende ist ein Zeilenumbruch. Beginnt die Liste mit `3.`, wird ab 3 gezählt. In nummerierten Kapiteln heißen die Aufgaben 2.1, 2.2 …
 
+## Aufgabentypen
+
+Codeblock mit Typname, Optionen dahinter: ` ```ankreuzen `, ` ```richtigfalsch `, ` ```verbessern `, ` ```zuordnen `, ` ```sortieren `, ` ```reihenfolge `, ` ```lueckentext `, ` ```markieren `, ` ```kreuzwort `, ` ```suchsel `, ` ```silbenraetsel `, ` ```karteikarten `, ` ```beschriften `. Schreibweise und Beispiele: `references/aufgabentypen.md`. In Aufgaben eingerückt wie der Aufgabentext (drei Leerzeichen nach `>`).
+
 ## Bilder und eigenes HTML
 
 - `![Text|60%](bilder/ablauf.svg)`: Breite in %, mm oder cm. PNG, JPG und SVG werden eingebettet. Fehlt die Datei, bricht der Bau ab.

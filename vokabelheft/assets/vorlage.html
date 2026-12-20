@@ -436,7 +436,9 @@ table{border-collapse:collapse}
 .t td.v{width:38mm;font-size:9pt}
 .t td.zahl,.t th.zahl{width:10mm;text-align:center}
 .t td.f{width:38mm;font-size:8pt}
-.t td.lz{width:62mm;height:12mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(6mm - .6pt),#999 calc(6mm - .6pt),#999 6mm)}
+.t td.lz{width:62mm;height:12mm;position:relative}
+/* Schreiblinie in der Mitte als Rahmenlinie (kein CSS-Verlauf: der landet im PDF teils am oberen Rand), der Zellrand ist die zweite */
+.t td.lz::after{content:"";position:absolute;left:2mm;right:2mm;top:50%;border-top:.6pt solid #999}
 code{font-family:"Courier New",Consolas,monospace;font-size:9.5pt}
 .leer{font-style:italic}
 .sonst{font-size:8.5pt;font-style:italic;margin:1mm 0 0;line-height:1.3}
@@ -474,7 +476,7 @@ body{font-size:7pt;line-height:1.15}
 .t td.v{width:20mm;font-size:6.2pt}
 .t td.zahl,.t th.zahl{width:5mm}
 .t td.f{width:20mm;font-size:5.8pt}
-.t td.lz{width:40mm;height:6.5mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(3.25mm - .4pt),#999 calc(3.25mm - .4pt),#999 3.25mm)}
+.t td.lz{width:40mm;height:6.5mm}.t td.lz::after{border-top-width:.4pt;left:.8mm;right:.8mm}
 code{font-size:6.8pt}
 .sonst{font-size:6.3pt;margin-top:.4mm;line-height:1.2}
 .sgrid{font-size:6.3pt;line-height:1.15;gap:0 2.5mm;padding:.15mm 0}
