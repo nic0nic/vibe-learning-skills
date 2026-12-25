@@ -69,13 +69,14 @@ titel: 2800 BK
 soll: AB | 5.000,00
 haben: 4400 VE | 1.200,00
 saldo: SB                  Saldo wird auf der kleineren Seite ergänzt, dazu Kontensummen
+summe: ?                   Summenstrich mit leeren Summenfeldern (ja = mit Beträgen), auch ohne saldo
 zeilen: 5                  Mindestzahl Zeilen
 ---
 titel: 4400 VE
 …
 ```
 
-Mit `luecke` ist das Konto auf dem Schülerblatt leer. Ohne `luecke` einzelne Werte mit `?` davor. Zwei Konten stehen nebeneinander (A5 untereinander).
+Mit `luecke` ist das Konto auf dem Schülerblatt leer. Ohne `luecke` einzelne Werte mit `?` davor, auch `saldo: ? SB` (die Zeile für den Saldo bleibt leer, Konto und Betrag stehen in der Lösung). Zwei Konten stehen nebeneinander (A5 untereinander).
 
 ## bilanz [luecke]
 

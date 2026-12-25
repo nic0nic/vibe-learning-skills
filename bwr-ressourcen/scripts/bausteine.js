@@ -225,16 +225,19 @@ function buchung(args, text) {
 function tkonto(args, text) {
   const lu = /\bluecke\b/.test(args);
   return '<div class="tkonten">' + text.split(/^\s*---\s*$/m).map(t => {
-    const d = lesen(t, ['soll', 'haben'], ['titel', 'zeilen', 'saldo']);
+    const d = lesen(t, ['soll', 'haben'], ['titel', 'zeilen', 'saldo', 'summe']);
     brauche(d, 'titel');
     const E = x => { if (x.length !== 2) throw new Error(`„${x.join(' | ')}“ – erwartet „Text | Betrag“`); return {t: esc(x[0].replace(/^\?\s*/, '')), tl: lu || /^\?/.test(x[0]), ...betrag(x[1], lu)}; };
     const s = d.soll.map(E), h = d.haben.map(E), sum = l => l.reduce((x, y) => x + y.c, 0);
     let ende = '';
     if (d.saldo) {
-      const D = sum(s) - sum(h);
-      if (D) (D > 0 ? h : s).push({t: esc(d.saldo), c: Math.abs(D), tl: lu, l: lu});
-      const g = e(sum(s)), w = lu ? a(g) : g;
-      ende = `<tr class="ts"><td></td><td class="r">${w}</td><td class="m"></td><td class="r">${w}</td></tr>`;
+      const D = sum(s) - sum(h), q = lu || /^\?/.test(d.saldo);
+      if (D) (D > 0 ? h : s).push({t: esc(d.saldo.replace(/^\?\s*/, '')), c: Math.abs(D), tl: q, l: q});
+    }
+    if (d.summe && !/^(\?|ja)$/.test(d.summe)) throw new Error('„summe:“ erwartet „?“ (Summenstrich mit leeren Feldern) oder „ja“ (mit Beträgen)');
+    if (d.saldo || d.summe) {
+      const w = l => lu || d.summe === '?' ? a(e(sum(l))) : e(sum(l));
+      ende = `<tr class="ts"><td></td><td class="r">${w(s)}</td><td class="m"></td><td class="r">${w(h)}</td></tr>`;
     }
     const n = Math.max(s.length, h.length, +(d.zeilen || 0), 1);
     const Z = (x, m) => x ? `<td${m}>${x.tl ? a(x.t) : x.t}</td><td class="r">${x.l ? a(e(x.c)) : e(x.c)}</td>` : `<td${m}></td><td></td>`;
@@ -302,10 +305,10 @@ const CSS = `
 .bab{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2mm}.bt{font-weight:bold;font-size:11pt;margin-bottom:1mm}
 .beleg table{width:100%;border-collapse:collapse;margin:0 0 1.5mm}.beleg th{border-bottom:1pt solid #000;text-align:left;font-size:8.2pt;padding:.4mm 1mm}.beleg td{padding:.5mm 1mm;vertical-align:top}.beleg .r{text-align:right;white-space:nowrap}
 .beleg-kontoauszug td{border-bottom:.4pt solid #bbb}.beleg .sum td{border-top:.7pt solid #000}.beleg .end td{border-top:1.2pt solid #000;font-weight:bold}.beleg .gitter td,.beleg .gitter th{border:.5pt solid #777}.beleg .gitter th.r{white-space:normal}
-.beleg td .a{min-width:20mm!important;border-bottom:.6pt solid #000!important;text-align:right}.bst .a{min-width:26mm}
+.beleg td .a{min-width:20mm!important;border-bottom:calc(var(--linie-dicke,.26)*1mm) solid var(--linie,#7a7a7a)!important;text-align:right}.bst .a{min-width:26mm}
 .bst{display:flex;justify-content:space-between;font-weight:bold}.bfu{border-top:.5pt solid #000;margin-top:1.5mm;padding-top:.8mm;font-size:7.2pt;text-align:center}
 .bs{border-collapse:collapse;margin:1mm 0 2mm;font-size:10pt}.bs td{padding:.4mm 1.5mm;white-space:nowrap}.bs .r{text-align:right}.bs .an{width:10mm;text-align:center;font-weight:bold}.bs .bnr{font-weight:bold;padding-left:0}
-.bs .lin{height:7.5mm;vertical-align:bottom}.bs td .a{border-bottom:.8pt solid #000!important;min-width:24mm!important}.bs .r .a{text-align:right}
+.bs .lin{height:7.5mm;vertical-align:bottom}.bs td .a{border-bottom:calc(var(--linie-dicke,.26)*1mm) solid var(--linie,#7a7a7a)!important;min-width:24mm!important}.bs .r .a{text-align:right}
 .at .bs{font-size:inherit}
 .tkonten{display:grid;grid-template-columns:repeat(auto-fit,minmax(80mm,1fr));gap:2mm 7mm;margin:1mm 0 2mm}.fa5 .tkonten{grid-template-columns:1fr}
 .tk{width:100%;border-collapse:collapse;font-size:9.2pt;break-inside:avoid}.tk td{height:5.6mm;padding:.3mm 1mm;white-space:nowrap}.tk .tt td,.tk .tt th{border-bottom:1.4pt solid #000;padding-bottom:.6mm}.tk .tt th{font-size:10pt}
@@ -319,7 +322,7 @@ const CSS = `
 function einzeln(html, loesung, breite) {
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Beleg</title><style>*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;padding:10px;width:${breite + 20}px;background:#fff;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;font-size:10.5pt}
 table{border-collapse:collapse}.t{width:100%}.t td,.t th{border:.6pt solid #000;padding:1mm 2mm}.bil{width:100%;font-size:9pt}.bil td{border:.5pt solid #777;padding:.5mm 1.5mm}.bil td:nth-child(2),.bil td:nth-child(4){text-align:right;width:24mm}.sum td{font-weight:bold;border-top:1.5pt solid #000}
-.a{display:inline-block;color:${loesung ? '#1565c0' : 'transparent'};font-family:"Courier New",monospace;font-weight:bold;font-size:9.6pt;border-bottom:.8pt solid #000;padding:0 1mm}td .a{border-bottom:none}${CSS}</style></head><body>${loesung ? html : html.replace(/(<span class="a"[^>]*>)([^<]*)/g, (x, t, i) => t + i.replace(/&[a-z]+;|\S/g, 'x'))}</body></html>`;
+.a{display:inline-block;color:${loesung ? '#1565c0' : 'transparent'};font-family:"Courier New",monospace;font-weight:bold;font-size:9.6pt;border-bottom:calc(var(--linie-dicke,.26)*1mm) solid var(--linie,#7a7a7a);padding:0 1mm}td .a{border-bottom:none}${CSS}</style></head><body>${loesung ? html : html.replace(/(<span class="a"[^>]*>)([^<]*)/g, (x, t, i) => t + i.replace(/&[a-z]+;|\S/g, 'x'))}</body></html>`;
 }
 
 module.exports = {TYPEN, CSS, UNTERNEHMEN: U, einzeln, eur, cent, runde};
