@@ -61,14 +61,30 @@ Die Prüfung ändert nichts, sie listet auf: Muss, Sollte, Kann, jeweils mit Ste
 
 ### 5 Rückmeldung der Lehrkraft
 
-Die gebaute Fassung als PDF geben, mit Lösungen, und um Kommentare bitten. Stichworte mit Aufgabennummer genügen („1.4.1: Namen eintragen statt ja/nein“). Dazu nennen, worauf es besonders ankommt, höchstens drei Stellen.
+Die Seite zum Durchsehen bauen und der Lehrkraft geben. Sie zeigt alle gebauten Hefte im Ordner, kommentiert wird direkt an der Stelle:
+
+```
+node <skill>/scripts/durchsicht.js bauen <Ordner des Hefts> "Titel"
+```
+
+Die Seite läuft per Doppelklick im Browser. Die Lehrkraft gibt ihre Kommentare mit „Kopieren“ in den Chat oder legt die gespeicherte `Feedback ….json` in den Ordner. Wer lieber das PDF liest, schickt Stichworte mit Aufgabennummer, das genügt auch. Dazu nennen, worauf es besonders ankommt, höchstens drei Stellen.
 
 **Halt: Auf die Rückmeldung warten.** Dann:
 
-1. Jeden Kommentar einzeln beantworten: umgesetzt, anders gelöst (warum) oder Rückfrage. Keinen übergehen.
-2. Kommentare, die über die Stelle hinaus gelten, als **Regel** in `Regeln.md` schreiben und auf alle übrigen Teile anwenden.
-3. Nach größeren Änderungen Schritt 4 für die geänderten Stellen wiederholen.
-4. Neu bauen, zeigen, was anders ist, und wieder um Rückmeldung bitten. Das wiederholt sich, bis die Lehrkraft zufrieden ist.
+1. **Nur Neues lesen:** `durchsicht.js neu <Ordner>` gibt aus der Datei nur Kommentare ohne Antwort aus, mit der wahrscheinlichen Stelle im Markdown (`quelle`). Die JSON-Datei nicht selbst lesen. In den Chat kopierte Kommentare sind schon gefiltert.
+2. Jeden Kommentar umsetzen, begründet ablehnen oder nachfragen. Keinen übergehen. `vorher` enthält, was zu dieser Stelle schon gesagt wurde.
+3. Kommentare, die über die Stelle hinaus gelten, als **Regel** in `Regeln.md` schreiben und auf alle übrigen Teile anwenden.
+4. Nach größeren Änderungen Schritt 4 für die geänderten Stellen wiederholen.
+5. **Antworten eintragen**, je Kommentar ein kurzer Satz für die Lehrkraft. `status`: `umgesetzt`, `teilweise`, `abgelehnt` oder `frage`:
+
+   ```
+   node <skill>/scripts/durchsicht.js antworten <Ordner> <<'ENDE'
+   [{"id": "k3f2a-1", "status": "umgesetzt", "text": "Es wird jetzt der Name eingetragen."}]
+   ENDE
+   ```
+6. Heft neu bauen, danach `durchsicht.js bauen`. Die Antworten stehen dann an den Kommentaren, die Lehrkraft drückt „Passt“ oder „Passt noch nicht“. Nachfragen kommen als nächste Fassung zurück (`k3f2a-2`). Das wiederholt sich, bis sie zufrieden ist.
+
+`durchsicht/antworten.json` gehört zum Heft und bleibt liegen. Feedback-Dateien nicht in ein öffentliches Repo legen. Das Konzept aus Schritt 2 lässt sich genauso durchsehen: `Konzept.md` mit `blatt.js` bauen (`--nur schueler --kein-pdf`).
 
 Dann die übrigen Bereiche: Schritt 3 bis 5, nun mit allen Regeln.
 
@@ -84,6 +100,7 @@ Dann die übrigen Bereiche: Schritt 3 bis 5, nun mit allen Regeln.
 <Fach>/<Jahrgangsstufe>/<Lernbereich>/
 ├─ Konzept.md     Gliederung und Entscheidungen
 ├─ Heft/          Markdown, Bilder, gebaute Fassungen
+├─ durchsicht/    Seite zum Kommentieren, antworten.json
 └─ Notizen/       Kritik, Recherche, Quellen mit Stand
 Regeln.md         wächst mit jeder Rückmeldung, gilt für alle Hefte des Fachs
 STAND.md          fertig, offen, Entscheidungen, nächster Schritt

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. Vorlage für scripts/durchsicht.js, ohne fremde Server. -->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Durchsicht</title>
+<style>
+:root{--tinte:#1d2733;--leise:#5d6b7a;--rahmen:#d5dbe1;--grund:#eef1f4;--karte:#fff;--akz:#0b5c8a;--akz-h:#e2eff7;--frage:#a34a00;--frage-h:#fdf0e3;--ich:#6a4bb0;--ich-h:#f0ebfa;--ok:#2c6e49;--ok-h:#eff6ee}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{display:grid;grid-template:auto 1fr/250px minmax(0,1fr);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--tinte);background:var(--grund)}
+button{font:inherit;color:inherit;background:var(--karte);border:1px solid var(--rahmen);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--akz)}
+:focus-visible{outline:2px solid var(--akz);outline-offset:1px}
+button.voll{background:var(--akz);border-color:var(--akz);color:#fff}
+button[disabled]{opacity:.45;cursor:default}
+.oben{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--karte);border-bottom:1px solid var(--rahmen);z-index:5}
+.wo{flex:1 1 180px;min-width:0;font-weight:600}
+.wo span,.wo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wo small{font-weight:400;color:var(--leise)}
+#passt[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+#menue{display:none}
+nav{overflow:auto;background:var(--karte);border-right:1px solid var(--rahmen);padding:10px 8px 40px;font-size:14px}
+nav button{display:flex;gap:6px;width:100%;border:0;text-align:left;padding:6px 8px 6px 20px;border-radius:5px}
+nav button.dok{font-weight:600;padding-left:8px;margin-top:8px}
+nav button:hover{background:var(--grund)}
+nav button.hier{background:var(--akz-h);color:var(--akz)}
+nav button span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.z{font-size:12px;border-radius:9px;padding:0 6px;background:var(--ich-h);color:var(--ich);align-self:center}
+.z.neu{background:var(--ok-h);color:var(--ok)}
+.h{color:var(--ok);font-weight:700}.h.alt{color:var(--frage);font-weight:400;font-size:12px}
+nav label{display:block;padding:6px 8px;border-bottom:1px solid var(--rahmen);cursor:pointer}
+main{overflow:auto;position:relative}
+#flaeche{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;max-width:1220px;margin:0 auto;padding:16px 16px 50vh}
+#rahmen{width:100%;border:0;display:block;overflow:hidden}
+#karten{position:relative}
+.karte{position:absolute;left:0;right:0;background:var(--ich-h);border:1px solid #c9b9ea;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
+.karte.umgesetzt,.karte.teilweise,.karte.abgelehnt{background:var(--ok-h);border-color:#bcd3b4}
+.karte.frage{background:var(--frage-h);border-color:#e8c39c}
+.karte.erledigt{background:var(--karte);border-color:var(--rahmen);color:var(--leise)}
+.karte.aktiv{border-color:var(--akz);box-shadow:0 3px 14px #1d273333;z-index:2;cursor:default}
+.karte .k{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:var(--leise)}
+.karte .k b{white-space:nowrap}
+.zitat{color:var(--leise);font-style:italic}
+.karte:not(.aktiv) :is(.zitat,.frueher){display:none}
+.text{white-space:pre-wrap}
+.antwort{border-top:1px solid #0002;margin-top:6px;padding-top:6px;white-space:pre-wrap}
+.frueher{border-left:2px solid #0002;padding-left:8px;margin:6px 0;color:var(--leise)}
+.karte .kn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.karte:not(.aktiv):not(.wartet) .kn{display:none}
+.karte .kn button{padding:4px 10px;font-size:13px}
+.karte .zu{display:none}
+textarea{width:100%;min-height:84px;font:inherit;padding:6px 8px;border:1px solid var(--rahmen);border-radius:6px;resize:vertical;margin-top:6px;background:#fff;color:var(--tinte)}
+#plus,#blase{position:fixed;z-index:4;background:var(--ich);color:#fff;border:0}
+#plus{width:32px;height:32px;padding:0;border-radius:50%;font-size:20px;line-height:1}
+#blase{z-index:11;box-shadow:0 3px 12px #0005}
+#melde{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--tinte);color:#fff;padding:9px 16px;border-radius:7px;z-index:20;max-width:90vw}
+dialog{border:1px solid var(--rahmen);border-radius:10px;max-width:520px;padding:20px 24px;color:var(--tinte)}
+dialog h2{margin:0 0 10px;font-size:20px}dialog ol{padding-left:20px}dialog li{margin-bottom:8px}
+@media(max-width:1100px){body{grid-template-columns:minmax(0,1fr)}#menue{display:block}nav{position:fixed;inset:0 auto 0 0;width:300px;max-width:88vw;z-index:12;visibility:hidden;transform:translateX(-102%)}nav.auf{visibility:visible;transform:none;box-shadow:0 0 40px #0006}}
+@media(max-width:820px){#flaeche{display:block;padding:8px 6px 50vh}.karte{display:none}
+.karte.aktiv{display:block;position:fixed;top:auto!important;bottom:0;left:0;right:0;max-height:60vh;overflow:auto;border-radius:12px 12px 0 0;z-index:10;padding:12px 14px 16px}
+.oben{gap:5px;padding:6px 8px}.oben button{padding:4px 8px;font-size:13px}.wo{flex-basis:60%}#melde{bottom:auto;top:110px}
+.karte.aktiv .k{padding-right:40px}.karte.aktiv .zu{display:block;position:absolute;top:6px;right:8px;padding:1px 10px;font-size:18px}}
+</style></head>
+<body>
+<header class="oben">
+<button id="menue">Inhalt</button>
+<div class="wo"><span id="wo"></span><small id="wo2"></small></div>
+<button id="passt" aria-pressed="false">Abschnitt passt</button>
+<button id="hilfe">So geht’s</button>
+<button id="laden">Laden</button><button id="sichern">Datei speichern</button><button id="kopieren" class="voll">Kopieren</button>
+<input type="file" id="datei" accept=".json" hidden>
+</header>
+<nav id="nav" aria-label="Inhalt"></nav>
+<main id="rolle" tabindex="-1"><div id="flaeche"><iframe id="rahmen" title="Heft" scrolling="no"></iframe><div id="karten"></div></div></main>
+<button id="plus" hidden aria-label="Diese Stelle kommentieren">+</button>
+<button id="blase" hidden>Kommentieren</button>
+<div id="melde" role="status" hidden></div>
+<dialog id="dlg"><h2>So geht’s</h2>
+<ol><li><b>Kommentieren:</b> Text markieren und „Kommentieren“ drücken. Oder eine Stelle antippen und auf <b>+</b> gehen.</li>
+<li><b>Weitergeben:</b> „Kopieren“ und beim KI-Agenten einfügen. Es wird nur kopiert, was seit dem letzten Mal neu ist. Oder „Datei speichern“ und die Datei in den Ordner des Hefts legen.</li>
+<li><b>Wieder ansehen:</b> Der Agent baut diese Seite neu. Seine Antwort steht dann an deinem Kommentar. Drück „Passt“ oder „Passt noch nicht“ und schreib, was fehlt.</li></ol>
+<p>Das wiederholt ihr, bis alles passt. Deine Kommentare bleiben in diesem Browser gespeichert. Auf ein anderes Gerät bringst du sie mit „Datei speichern“ und „Laden“.</p>
+<form method="dialog"><button class="voll">Alles klar</button></form></dialog>
+<script type="application/json" id="daten">/*DATEN*/</script>
+<script>
+'use strict';
+const $ = i => document.getElementById(i), D = JSON.parse($('daten').textContent), KEY = 'durchsicht-' + D.projekt;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const norm = t => t.replace(/x{4,}/g, '___').replace(/[\s\u00a0]+/g, ' ').trim();     // xxxx: verdeckte Lücken der Schülerfassung
+/** Text ohne versteckte Teile, z. B. die zweite Kapitelnummer */
+const sicht = e => { if (!e.querySelector('[hidden],.kn')) return norm(e.textContent); const k = e.cloneNode(true); for (const h of k.querySelectorAll('[hidden]')) h.remove(); for (const h of k.querySelectorAll('.kn')) h.append(' '); return norm(k.textContent); };
+const BLOCK = '.task,.bz,h1,h2,h3,p,li,tr,figure,.fig,.beleg,.tsub,.allt,.uebt';
+const schmal = matchMedia('(max-width:820px)');
+
+/* ---------- Gespeichertes ----------
+   Kommentar: {id, v, dok, abschnitt, stelle, nr, block, zitat, text, zeit, vorher:[{text, antwort}], ueb, erledigt}
+   Nach außen heißt er id-v. Jede Nachfrage erhöht v, dadurch gilt er wieder als neu. ueb = zuletzt weitergegebene Fassung. */
+let S = {komm: [], passt: {}, entwurf: null, erledigte: false, gesehen: false, wo: null};
+try { S = {...S, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {}
+let speicherOk = true, meldeT;
+function melde(t) { $('melde').textContent = t; $('melde').hidden = false; clearTimeout(meldeT); meldeT = setTimeout(() => { $('melde').hidden = true; }, 4500); }
+function sichere() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); speicherOk = true; }
+  catch (e) { if (speicherOk) melde('Der Browser speichert hier nichts. Bitte „Datei speichern“ nutzen, bevor du die Seite schließt.'); speicherOk = false; }
+}
+const nummer = c => c.id + '-' + c.v, antwort = c => D.antworten[nummer(c)];
+const offen = c => !c.erledigt && !antwort(c), neuer = c => offen(c) && c.ueb !== c.v, wartet = c => !c.erledigt && !!antwort(c);
+
+/* ---------- Dokument ---------- */
+const rolle = $('rolle'), rahmen = $('rahmen');
+let dok = null, doc = null, aktiv = null, stellen = [], ziel = null, fest = null;
+const hash = t => { let h = 0; for (const z of t) h = (h * 31 + z.codePointAt(0)) | 0; return (h >>> 0).toString(36); };
+/** Abschnitte je Dokument aus den Überschriften; der Schlüssel bleibt beim Neubau gleich, solange die Überschrift gleich bleibt. */
+for (const d of D.doks) {
+  const x = new DOMParser().parseFromString(d.html, 'text/html'), zahl = {};
+  const heads = [...x.querySelectorAll('h1,h2')];
+  d.nav = heads.map(h => { const t = sicht(h) || 'Abschnitt'; zahl[t] = (zahl[t] || 0) + 1; return {t, key: d.id + '#' + t + (zahl[t] > 1 ? '~' + zahl[t] : ''), text: ''}; });
+  const w = x.createTreeWalker(x.body, 5); let i = -1, n;                                // 5 = Elemente und Text
+  while ((n = w.nextNode())) { if (n.nodeType === 1) { const j = heads.indexOf(n); if (j >= 0) i = j; } else if (i >= 0 && !n.parentElement.closest('.foot,style')) d.nav[i].text += n.data; }
+  if (!d.nav.length) d.nav = [{t: d.titel, key: d.id + '#', text: x.body.textContent}];
+  for (const a of d.nav) { a.hash = hash(norm(a.text)); delete a.text; }
+}
+const heads = () => [...doc.querySelectorAll('h1,h2')], blocks = () => [...doc.querySelectorAll(BLOCK)];
+/** Lage eines Elements im Heft, umgerechnet auf das Fenster */
+function lage(e) { const r = e.getBoundingClientRect(), f = rahmen.getBoundingClientRect(); return {left: r.left + f.left, right: r.right + f.left, top: r.top + f.top, bottom: r.bottom + f.top, width: r.width, height: r.height}; }
+
+function zeige(d, dann) {
+  if (dok === d && doc) return dann && dann();
+  dok = d; doc = null; aktiv = null; ziel = null; $('plus').hidden = $('blase').hidden = true;
+  rahmen.onload = () => {
+    doc = rahmen.contentDocument;
+    const st = doc.createElement('style');
+    st.textContent = 'html,body{background:none!important;margin:0!important;overflow:hidden!important}.page{margin:0 auto 14px!important;border:1px solid #c4ccd4}.d-ich{box-shadow:inset 3px 0 0 #6a4bb0}.d-aktiv{outline:2px solid #0b5c8a;outline-offset:2px}.d-hover{background-color:#6a4bb014!important}::highlight(ich){background:#ddd0f7}';
+    doc.head.append(st);
+    lausche(); passeAn(); karten(); if (dann) dann();
+    doc.fonts.ready.then(() => { passeAn(); ordne(); });
+  };
+  rahmen.srcdoc = d.html;
+}
+function passeAn() {
+  if (!doc) return;
+  doc.documentElement.style.zoom = ''; rahmen.style.height = '10px';
+  const p = doc.querySelector('.page');
+  if (p) doc.documentElement.style.zoom = Math.min(1, rahmen.clientWidth / (p.offsetWidth + 4)).toFixed(3);
+  let unten = 0; for (const s of doc.querySelectorAll('.page')) unten = Math.max(unten, s.getBoundingClientRect().bottom);
+  rahmen.style.height = Math.ceil(unten - doc.documentElement.getBoundingClientRect().top + 20) + 'px';
+}
+
+/* ---------- Navigation ---------- */
+const folge = D.doks.flatMap(d => d.nav.map(a => ({d, a})));
+function baueNav() {
+  const nav = $('nav'), y = nav.scrollTop; nav.textContent = '';
+  if (S.komm.some(c => c.erledigt)) { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = S.erledigte; c.onchange = () => { S.erledigte = c.checked; sichere(); karten(); }; l.append(c, ' Erledigte zeigen'); nav.append(l); }
+  for (const d of D.doks) {
+    const b = el('button', 'dok'); b.append(el('span', '', d.titel)); b.onclick = () => geh({d, a: d.nav[0]});
+    const o = S.komm.filter(c => c.dok === d.id && offen(c)).length, w = S.komm.filter(c => c.dok === d.id && wartet(c)).length;
+    if (w) { const z = el('span', 'z neu', w); z.title = w + ' beantwortet, bitte ansehen'; b.append(z); }
+    if (o) { const z = el('span', 'z', o); z.title = o + ' ohne Antwort'; b.append(z); }
+    nav.append(b);
+    for (const a of d.nav) {
+      const k = el('button'); k.append(el('span', '', a.t)); k.dataset.key = a.key;
+      if (S.passt[a.key]) k.append(S.passt[a.key] === a.hash ? el('span', 'h', '✓') : el('span', 'h alt', 'geändert'));
+      k.onclick = () => geh({d, a}); nav.append(k);
+    }
+  }
+  nav.scrollTop = y; hier();
+  const n = S.komm.filter(neuer).length;
+  $('kopieren').textContent = n ? `Kopieren (${n} neu)` : 'Kopieren';
+}
+function jetzt() {
+  if (fest && fest.d === dok && Math.abs(rolle.scrollTop - fest.top) < 2) return folge.find(x => x.a === fest.a);
+  fest = null;
+  const oben = rolle.getBoundingClientRect().top + 80; let i = 0;
+  if (doc) heads().forEach((h, j) => { if (lage(h).top <= oben) i = j; });
+  return folge.find(x => x.d === dok && x.a === dok.nav[i]) || folge[0];
+}
+function hier() {
+  if (!dok) return;
+  const j = jetzt(), p = S.passt[j.a.key];
+  $('wo').textContent = j.a.t; $('wo2').textContent = j.d.titel === j.a.t ? 'Fassung vom ' + D.stand : j.d.titel + ', Fassung vom ' + D.stand;
+  $('passt').setAttribute('aria-pressed', p === j.a.hash); $('passt').textContent = p === j.a.hash ? '✓ Passt' : p ? 'Geändert: passt wieder?' : 'Abschnitt passt';
+  for (const b of $('nav').querySelectorAll('button')) b.classList.toggle('hier', b.dataset.key === j.a.key);
+  if (S.wo !== j.a.key) { S.wo = j.a.key; sichere(); }
+}
+function geh(x) {
+  $('nav').classList.remove('auf');
+  zeige(x.d, () => {
+    const i = x.d.nav.indexOf(x.a), h = heads()[i];
+    rolle.scrollTop = h && i ? lage(h).top - rolle.getBoundingClientRect().top + rolle.scrollTop - 14 : 0;
+    fest = {d: x.d, a: x.a, top: rolle.scrollTop}; hier();
+  });
+}
+
+/* ---------- Stelle wiederfinden, auch nach dem Neubau ---------- */
+const kurz = e => sicht(e).slice(0, 120), ohneNr = t => t.replace(/^(?:Z )?\d+(?:\.\d+)*[ .)]*/, '');
+const aufgabe = e => { const t = e.closest('.task'); return t && t.querySelector('.tn') ? norm(t.querySelector('.tn').textContent) : ''; };
+function abschnittVon(e) { let r = 0; heads().forEach((h, i) => { if (h === e || h.compareDocumentPosition(e) & 4) r = i; }); return dok.nav[r]; }
+function anker(c) {
+  const b = blocks();
+  if (b[c.nr] && kurz(b[c.nr]) === c.block) return b[c.nr];
+  const gleich = b.filter(e => kurz(e) === c.block);
+  if (gleich.length) return gleich.find(e => abschnittVon(e).t === c.abschnitt) || gleich[0];
+  const alt = ohneNr(c.block);
+  if (alt.length > 20) { const e = b.find(e => ohneNr(kurz(e)).startsWith(alt.slice(0, 60))); if (e) return e; }
+  const imAb = b.filter(e => abschnittVon(e).t === c.abschnitt), nr = (/^Aufgabe (.+)$/.exec(c.stelle) || [])[1];
+  return (nr && (imAb.find(e => aufgabe(e) === nr) || b.find(e => nr.includes('.') && aufgabe(e) === nr))) || imAb[0] || b[0] || doc.body;
+}
+function bereich(e, zitat) {
+  if (!zitat) return null;
+  const w = doc.createTreeWalker(e, 4); let s = '', pos = [], n;
+  while ((n = w.nextNode())) for (let i = 0; i < n.data.length; i++) { const c = /[\s\u00a0]/.test(n.data[i]) ? ' ' : n.data[i]; if (c === ' ' && s.endsWith(' ')) continue; s += c; pos.push([n, i]); }
+  const i = s.indexOf(zitat); if (i < 0) return null;
+  const r = doc.createRange(), a = pos[i], z = pos[i + zitat.length - 1]; r.setStart(a[0], a[1]); r.setEnd(z[0], z[1] + 1); return r;
+}
+
+/* ---------- Karten ---------- */
+const NAME = {umgesetzt: 'umgesetzt', teilweise: 'teilweise umgesetzt', abgelehnt: 'nicht umgesetzt', frage: 'Rückfrage'};
+const knopf = (t, f, c) => { const b = el('button', c, t); b.onclick = e => { e.stopPropagation(); f(); }; return b; };
+const alle = () => { sichere(); baueNav(); karten(); };
+function karten() {
+  if (!doc) return;
+  const box = $('karten'); box.textContent = ''; stellen = [];
+  for (const e of doc.querySelectorAll('.d-ich,.d-aktiv')) e.classList.remove('d-ich', 'd-aktiv');
+  const hl = [];
+  for (const c of [...S.komm, ...(S.entwurf ? [S.entwurf] : [])]) {
+    if (c.dok !== dok.id || (c.erledigt && !S.erledigte)) continue;
+    const e = anker(c), a = antwort(c), k = el('article', 'karte ' + (c.erledigt ? 'erledigt' : a ? a.status + ' wartet' : '')), kz = el('div', 'k'), kn = el('div', 'kn');
+    kz.append(el('span', '', c.stelle), el('b', '', c.erledigt ? '✓ erledigt' : a ? NAME[a.status] : c.ueb === c.v ? 'weitergegeben' : 'neu')); k.append(kz);
+    if (c.zitat) k.append(el('div', 'zitat', '„' + (c.zitat.length > 140 ? c.zitat.slice(0, 140) + ' …' : c.zitat) + '“'));
+    for (const x of c.vorher || []) { const f = el('div', 'frueher'); f.append(el('div', '', 'Du: ' + x.text)); if (x.antwort) f.append(el('div', '', 'KI-Agent: ' + x.antwort)); k.append(f); }
+    const schreibt = c.modus;
+    if (!schreibt || schreibt === 'nachfrage') { k.append(el('div', 'text', c.text)); if (a) { const x = el('div', 'antwort'); x.append(el('b', '', 'KI-Agent: '), a.text || 'Umgesetzt.'); k.append(x); } }
+    if (schreibt) {
+      const t = el('textarea'); t.value = c.neuText != null ? c.neuText : schreibt === 'aendern' ? c.text : '';
+      t.placeholder = schreibt === 'nachfrage' ? 'Was passt noch nicht?' : 'Was soll anders werden?'; t.setAttribute('aria-label', 'Kommentar');
+      t.oninput = () => { c.neuText = t.value; sichere(); };
+      const fertig = () => {
+        const x = t.value.trim(); if (!x) return t.focus();
+        if (schreibt === 'nachfrage' || (schreibt === 'aendern' && c.ueb === c.v && x !== c.text)) { c.vorher = [...(c.vorher || []), {text: c.text, ...(a ? {antwort: a.text || 'Umgesetzt.'} : {})}]; c.v++; }
+        if (schreibt === 'nachfrage') {                                 // die Stelle sieht nach dem Neubau vielleicht anders aus
+          const e = anker(c); Object.assign(c, {nr: blocks().indexOf(e), block: kurz(e)}); if (c.zitat && !bereich(e, c.zitat)) c.zitat = '';
+        }
+        c.text = x; c.zeit = new Date().toISOString(); delete c.modus; delete c.neuText; delete c.erledigt;
+        if (c === S.entwurf) { S.komm.push(c); S.entwurf = null; }
+        if (schmal.matches) aktiv = null;
+        alle();
+      };
+      const ab = () => { if (c === S.entwurf) S.entwurf = null; delete c.modus; delete c.neuText; aktiv = null; alle(); };
+      t.onkeydown = ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) fertig(); if (ev.key === 'Escape' && !t.value.trim()) ab(); };
+      kn.append(knopf('Fertig', fertig, 'voll'), knopf('Abbrechen', ab)); k.append(t);
+      if (aktiv === c.id) requestAnimationFrame(() => t.focus({preventScroll: true}));
+    } else {
+      const schreibe = m => () => { c.modus = m; aktiv = c.id; alle(); };
+      if (c.erledigt) kn.append(knopf('Wieder öffnen', () => { delete c.erledigt; alle(); }));
+      else if (a) kn.append(...(a.status === 'frage' ? [knopf('Antworten', schreibe('nachfrage'), 'voll')] : [knopf('Passt', () => { c.erledigt = true; aktiv = null; alle(); }, 'voll'), knopf('Passt noch nicht', schreibe('nachfrage'))]));
+      else kn.append(knopf('Ändern', schreibe('aendern')));
+      if (!a && !c.erledigt) kn.append(knopf('Löschen', () => { S.komm.splice(S.komm.indexOf(c), 1); aktiv = null; alle(); melde('Kommentar gelöscht.'); }));
+    }
+    const zu = knopf('×', () => { aktiv = null; ordne(); }, 'zu'); zu.setAttribute('aria-label', 'Karte schließen');
+    k.append(kn, zu); k.tabIndex = 0; k.onclick = () => { if (aktiv !== c.id) waehle(c.id); }; k.onkeydown = ev => { if (ev.target === k && ev.key === 'Enter') waehle(c.id); };
+    box.append(k); stellen.push({k, id: c.id, e});
+    if (!c.erledigt) { e.classList.add('d-ich'); const r = bereich(e, c.zitat); if (r) hl.push(r); }
+  }
+  const w = rahmen.contentWindow;
+  if (w.CSS && w.CSS.highlights) { w.CSS.highlights.delete('ich'); if (hl.length) w.CSS.highlights.set('ich', new w.Highlight(...hl)); }
+  stellen.forEach((s, i) => { s.i = i; }); ordne();
+}
+function waehle(id) {
+  aktiv = id; ordne();
+  const s = stellen.find(s => s.id === id); if (!s) return;
+  const r = lage(s.e), o = rolle.getBoundingClientRect(), unten = schmal.matches ? o.top + (o.height - 60) * .4 : o.bottom - 90;
+  if (r.top < o.top + 10 || r.top > unten) rolle.scrollTop += r.top - o.top - 60;
+}
+/** Karten neben ihre Stelle setzen, ohne dass sie sich überdecken */
+function ordne() {
+  if (!doc) return;
+  const o = $('karten').getBoundingClientRect().top;
+  for (const s of stellen) { s.y = Math.max(0, lage(s.e).top - o); s.k.classList.toggle('aktiv', s.id === aktiv); s.e.classList.remove('d-aktiv'); }
+  stellen.sort((a, b) => a.y - b.y || a.i - b.i);
+  const h = stellen.map(s => s.k.offsetHeight), a = stellen.findIndex(s => s.id === aktiv); let u = 0;
+  stellen.forEach((s, i) => { s.top = i === a ? s.y : Math.max(s.y, u); u = s.top + h[i] + 6; });
+  if (a >= 0) { stellen[a].e.classList.add('d-aktiv'); let ob = stellen[a].top; for (let i = a - 1; i >= 0; i--) { if (stellen[i].top + h[i] + 6 <= ob) break; stellen[i].top = ob - h[i] - 6; ob = stellen[i].top; } }
+  for (const s of stellen) s.k.style.top = s.top + 'px';
+}
+function neuAn(e, zitat) {
+  if (S.entwurf) { const c = S.entwurf; if ((c.neuText || '').trim()) { const d = D.doks.find(d => d.id === c.dok); zeige(d, () => { waehle(c.id); melde('Schließe zuerst den angefangenen Kommentar ab.'); }); return; } S.entwurf = null; }
+  const nr = aufgabe(e), seite = [...doc.querySelectorAll('.page')].indexOf(e.closest('.page')) + 1;
+  S.entwurf = {id: 'k' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 5).padEnd(3, '0'), v: 1, dok: dok.id, abschnitt: abschnittVon(e).t, stelle: nr ? 'Aufgabe ' + nr : 'Seite ' + seite, nr: blocks().indexOf(e), block: kurz(e), zitat, text: '', modus: 'neu'};
+  aktiv = S.entwurf.id; sichere(); karten(); waehle(aktiv);
+}
+
+/* ---------- Auswählen ---------- */
+function plusAn(b) {
+  if (ziel) ziel.classList.remove('d-hover');
+  ziel = b; $('plus').hidden = !b; if (!b) return;
+  b.classList.add('d-hover');
+  const r = lage(b), o = rolle.getBoundingClientRect(), i = rahmen.getBoundingClientRect();
+  $('plus').style.left = Math.min(i.right - 18, innerWidth - 40) + 'px'; $('plus').style.top = Math.max(o.top + 4, Math.min(r.top, o.bottom - 40)) + 'px';
+}
+const blockVon = n => { const e = n.nodeType === 1 ? n : n.parentElement; return e && e.closest(BLOCK); };
+function lausche() {
+  doc.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const b = blockVon(e.target); if (!b || b === ziel) return;
+    if (ziel && b.contains(ziel)) { const r = ziel.getBoundingClientRect(); if (e.clientY >= r.top && e.clientY <= r.bottom) return; }   // auf dem Weg zum „+“
+    plusAn(b);
+  });
+  doc.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (a) { e.preventDefault(); if (/^https?:/.test(a.getAttribute('href'))) open(a.href, '_blank', 'noopener'); return; }
+    $('nav').classList.remove('auf');
+    const b = blockVon(e.target); if (!b) return; plusAn(b);
+    if (!doc.getSelection().isCollapsed) return;
+    const s = stellen.find(s => s.e === b); if (s) waehle(s.id); else if (aktiv && !(S.entwurf && S.entwurf.id === aktiv)) { aktiv = null; ordne(); }
+  });
+  doc.addEventListener('selectionchange', () => {
+    const s = doc.getSelection(), b = $('blase');
+    if (s.isCollapsed || !s.rangeCount || !norm(s.toString())) { b.hidden = true; return; }
+    const r = lage(s.getRangeAt(0)); b.hidden = false; b.style.left = Math.max(8, Math.min(r.left + r.width / 2 - 60, innerWidth - 140)) + 'px'; b.style.top = Math.min(r.bottom + 8, innerHeight - 50) + 'px';
+  });
+}
+$('plus').onclick = () => { if (ziel) neuAn(ziel, ''); };
+$('blase').onpointerdown = e => e.preventDefault();
+$('blase').onclick = () => {
+  const s = doc.getSelection(); if (!s.rangeCount) return;
+  const r = s.getRangeAt(0), b = blockVon(r.startContainer) || blockVon(r.endContainer) || blockVon(r.commonAncestorContainer), z = s.toString().replace(/[\s\u00a0]+/g, ' ').trim().slice(0, 600);
+  if (!b) return melde('Diese Stelle lässt sich nicht markieren. Tippe sie an und nutze „+“.');
+  s.removeAllRanges(); $('blase').hidden = true; neuAn(b, z);
+};
+
+/* ---------- Weitergeben ---------- */
+const passtListe = () => folge.filter(x => S.passt[x.a.key] === x.a.hash).map(x => ({dok: x.d.id, abschnitt: x.a.t}));
+const schlank = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length)));
+function bereit() { if (S.entwurf || S.komm.some(c => c.modus)) melde('Ein Kommentar ist noch offen und fehlt. Drück dort „Fertig“.'); }
+$('kopieren').onclick = async () => {
+  let l = S.komm.filter(neuer); const nur = l.length > 0;
+  if (!nur) l = S.komm.filter(offen);
+  const p = passtListe();
+  if (!l.length && !p.length) return melde(S.entwurf ? 'Drück beim offenen Kommentar zuerst „Fertig“.' : 'Es gibt noch keine Rückmeldung zum Kopieren.');
+  const t = JSON.stringify({auftrag: 'Rückmeldung zum Heft „' + D.titel + '“. Jeden Kommentar einzeln beantworten: umsetzen, begründet ablehnen oder nachfragen. Ablauf: Skill selbstlernheft-ablauf, Schritt 5.', projekt: D.projekt, titel: D.titel,
+    kommentare: l.map(c => schlank({id: nummer(c), dok: c.dok, abschnitt: c.abschnitt, stelle: c.stelle, block: c.block, zitat: c.zitat, text: c.text, vorher: c.vorher})), passt: p}, null, 1);
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const x = el('textarea'); x.value = t; document.body.append(x); x.select(); const ok = document.execCommand('copy'); x.remove(); if (!ok) return melde('Kopieren geht hier nicht. Nutze „Datei speichern“.'); }
+  for (const c of l) c.ueb = c.v;
+  alle(); melde((l.length === 1 ? '1 Kommentar' : l.length + ' Kommentare') + (nur ? ' kopiert.' : ' noch einmal kopiert, nichts davon ist neu.') + ' Jetzt beim KI-Agenten einfügen.'); bereit();
+};
+$('sichern').onclick = () => {
+  if (!S.komm.length && !Object.keys(S.passt).length) return melde('Es gibt noch keine Rückmeldung zum Speichern.');
+  const t = JSON.stringify({art: 'durchsicht', projekt: D.projekt, titel: D.titel, gespeichert: new Date().toISOString(),
+    kommentare: S.komm.map(({id, v, modus, neuText, ueb, ...r}) => schlank({id: id + '-' + v, ...r})), passt: passtListe(), haken: S.passt}, null, 1);
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([t], {type: 'application/json'})); a.download = 'Feedback ' + D.titel.replace(/[\\/:*?"<>|]/g, '-') + ' ' + new Date().toLocaleString('sv').slice(0, 16).replace(':', '-') + '.json';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  for (const c of S.komm) c.ueb = c.v;
+  alle(); bereit();
+};
+$('laden').onclick = () => $('datei').click();
+$('datei').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const x = JSON.parse(await f.text()); if (x.art !== 'durchsicht' || !Array.isArray(x.kommentare)) throw 0;
+    if (x.projekt !== D.projekt) return melde('Diese Datei gehört zu einem anderen Heft („' + x.titel + '“).');
+    let n = 0;
+    for (const k of x.kommentare) {
+      const m = /^(k[a-z0-9]+)-(\d+)$/.exec(k.id); if (!m || typeof k.text !== 'string') continue;
+      const c = {...k, id: m[1], v: +m[2], ueb: +m[2], block: String(k.block || ''), stelle: String(k.stelle || '')}, i = S.komm.findIndex(s => s.id === c.id);
+      if (i < 0) { S.komm.push(c); n++; } else if (c.v > S.komm[i].v || (c.erledigt && c.v === S.komm[i].v && !S.komm[i].erledigt)) { S.komm[i] = c; n++; }
+    }
+    S.passt = {...x.haken, ...S.passt}; alle(); melde(n === 1 ? '1 Kommentar geladen.' : n + ' Kommentare geladen.');
+  } catch (err) { melde('In dieser Datei steckt keine gespeicherte Rückmeldung.'); }
+};
+
+/* ---------- Start ---------- */
+$('passt').onclick = () => { const a = jetzt().a; if (S.passt[a.key] === a.hash) delete S.passt[a.key]; else S.passt[a.key] = a.hash; sichere(); baueNav(); };
+$('menue').onclick = () => $('nav').classList.toggle('auf');
+$('hilfe').onclick = () => $('dlg').showModal();
+let rs; rolle.addEventListener('scroll', () => { plusAn(null); $('blase').hidden = true; cancelAnimationFrame(rs); rs = requestAnimationFrame(hier); });
+let breite = innerWidth; addEventListener('resize', () => { if (innerWidth !== breite) { breite = innerWidth; passeAn(); } ordne(); });
+const start = folge.find(x => x.a.key === S.wo) || folge[0];
+geh(start); baueNav();
+if (!S.gesehen) { S.gesehen = true; sichere(); $('dlg').showModal(); }
+</script></body></html>
