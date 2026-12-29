@@ -25,9 +25,9 @@ Skills für [claude.ai](https://claude.ai) für Lehrkräfte an bayerischen Reals
 
 Manche KI-Anwendungen können Skills selbst von GitHub herunterladen, vor allem KI-Agenten, die auf dem eigenen Rechner laufen. Dann musst du keine einzelnen Dateien herunterladen, packen oder hochladen. Schreib einfach:
 
-> Installiere die Skills aus https://github.com/nic0nic/vibe-learning-skills
+> Installiere aus https://github.com/nic0nic/vibe-learning-skills nur diese drei Skills: selbstlernheft-ablauf, selbstlernheft-html, html-arbeitsblatt
 
-Willst du nur einzelne, nenne ihre Namen aus der Tabelle oben. Achte auf „Braucht …“: `selbstlernheft-html` zum Beispiel läuft nur zusammen mit `html-arbeitsblatt`. Für neue Fassungen bittest du später genauso um eine Aktualisierung.
+Das sind die Skills für ein Selbstlernheft in jedem Fach. Für andere Zwecke tauschst du die Namen gegen die passenden aus der Tabelle oben. Achte auf „Braucht …“: `selbstlernheft-html` zum Beispiel läuft nur zusammen mit `html-arbeitsblatt`. Für neue Fassungen bittest du später genauso um eine Aktualisierung.
 
 ### Als Datei hochladen, zum Beispiel in claude.ai
 
