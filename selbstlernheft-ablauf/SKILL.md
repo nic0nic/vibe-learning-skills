@@ -25,11 +25,11 @@ Nicht immer bei Schritt 1 anfangen, sondern dort, wo die Lehrkraft steht:
 
 ### 1 Rahmen klären
 
-Nur fragen, was fehlt und sich nicht vernünftig annehmen lässt: Fach, Schulart, Jahrgangsstufe und Lernbereich, Lehrplantext, für wen (allein zu Hause oder im Unterricht), Umfang in Seiten oder Stunden, roter Faden (Person, Betrieb, Ort, Problem), was wegbleiben soll.
+Nur fragen, was fehlt und sich nicht vernünftig annehmen lässt: Fach, Schulart, Jahrgangsstufe und Lernbereich, Lehrplantext, für wen und wo (selbstständig im Unterricht oder zu Hause), wie die Klasse an die Lösungen kommt (ausgelegte Lösungsblätter, iPad, eigene Datei), Umfang in Seiten oder Stunden, roter Faden (Person, Betrieb, Ort, Problem), was wegbleiben soll.
 
 - Fehlt der Lehrplantext, darum bitten oder ihn auf der amtlichen Seite nachlesen. **Nicht aus dem Gedächtnis zitieren.**
 - „z. B.“ im Lehrplan leitet eine Auswahl ein: wenige Beispiele nehmen und notieren, was wegfällt.
-- Schulbücher und Verlagsblätter dienen nur der Orientierung. Keine Texte, Bilder oder Aufgaben übernehmen, auch nicht leicht abgewandelt. Keine Daten von Schülerinnen und Schülern verwenden.
+- Mitgegebenes Material dient nur der Orientierung. Keine Texte, Bilder oder Aufgaben daraus übernehmen, auch nicht leicht abgewandelt, außer sie stammen von der Lehrkraft selbst. Enthält es Daten von Schülerinnen und Schülern, nicht verwenden und darauf hinweisen.
 
 ### 2 Konzept schreiben, prüfen, vorlegen
 
@@ -68,7 +68,7 @@ Die gebaute Fassung als PDF geben, mit Lösungen, und um Kommentare bitten. Stic
 1. Jeden Kommentar einzeln beantworten: umgesetzt, anders gelöst (warum) oder Rückfrage. Keinen übergehen.
 2. Kommentare, die über die Stelle hinaus gelten, als **Regel** in `Regeln.md` schreiben und auf alle übrigen Teile anwenden.
 3. Nach größeren Änderungen Schritt 4 für die geänderten Stellen wiederholen.
-4. Neu bauen und zeigen, was anders ist.
+4. Neu bauen, zeigen, was anders ist, und wieder um Rückmeldung bitten. Das wiederholt sich, bis die Lehrkraft zufrieden ist.
 
 Dann die übrigen Bereiche: Schritt 3 bis 5, nun mit allen Regeln.
 

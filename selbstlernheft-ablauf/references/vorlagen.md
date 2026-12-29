@@ -54,7 +54,7 @@ Mitgeben: Heft mit Lösungen, Konzept, Lehrplantext.
 
 ## Auftrag: Prüfung aus Schülersicht
 
-> Du bist in der <Jahrgangsstufe> und sitzt allein zu Hause, niemand kann dir helfen. Du hast nur dieses Heft und die Lösungsdatei und kennst nur, was bis zur jeweiligen Stelle im Heft steht. Arbeite von vorn nach hinten. Schreibe auf: Wo bin ich hängen geblieben, was hätte geholfen? Was hat gestört? Was war gut verständlich? Welche Aufgabe konnte ich lösen, ohne etwas zu verstehen? Wie lange habe ich je Abschnitt ungefähr gebraucht? Könnte ich am Ende eine Prüfung dazu schaffen?
+> Du bist in der <Jahrgangsstufe> und arbeitest selbstständig, niemand erklärt dir etwas. Du hast nur dieses Heft und die Lösungsdatei und kennst nur, was bis zur jeweiligen Stelle im Heft steht. Arbeite von vorn nach hinten. Schreibe auf: Wo bin ich hängen geblieben, was hätte geholfen? Was hat gestört? Was war gut verständlich? Welche Aufgabe konnte ich lösen, ohne etwas zu verstehen? Wie lange habe ich je Abschnitt ungefähr gebraucht? Könnte ich am Ende eine Prüfung dazu schaffen?
 
 Mitgeben: **nur** Heft und Lösungsdatei. Kein Konzept, keine Kritik.
 

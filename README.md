@@ -19,7 +19,17 @@ Skills für [claude.ai](https://claude.ai) für Lehrkräfte an bayerischen Reals
 | [`praesentation-zu-mkslides`](praesentation-zu-mkslides/SKILL.md) | Wandelt .pdf/.pptx in eine mkslides-`slides.md` mit Bildern, Arbeitsaufträgen und Gruppen-Direktiven um. |
 | [`typora-arbeitsblatt-layout`](typora-arbeitsblatt-layout/SKILL.md) | Setzt Antwortfelder und Seitenumbrüche in Leistungsnachweise für Typora (pruefung.css). |
 
-## Installieren in claude.ai
+## Installieren
+
+### Direkt von GitHub
+
+Manche KI-Anwendungen können Skills selbst von GitHub herunterladen, vor allem KI-Agenten, die auf dem eigenen Rechner laufen. Dann musst du keine einzelnen Dateien herunterladen, packen oder hochladen. Schreib einfach:
+
+> Installiere die Skills aus https://github.com/nic0nic/vibe-learning-skills
+
+Willst du nur einzelne, nenne ihre Namen aus der Tabelle oben. Achte auf „Braucht …“: `selbstlernheft-html` zum Beispiel läuft nur zusammen mit `html-arbeitsblatt`. Für neue Fassungen bittest du später genauso um eine Aktualisierung.
+
+### Als Datei hochladen, zum Beispiel in claude.ai
 
 1. Dieses Repo als ZIP herunterladen (*Code → Download ZIP*) und entpacken.
 2. Den Ordner des Skills (z. B. `vibe-learning-seite-erstellen`) **für sich** wieder als ZIP packen – im ZIP muss der Ordner mit `SKILL.md` liegen. Alle auf einmal: `python3 werkzeuge/packen.py ZIELORDNER`.
