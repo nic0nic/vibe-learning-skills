@@ -13,9 +13,9 @@ Benutzung in einer eigenen Inhaltsdatei (z. B. inhalt.py):
     if __name__ == '__main__':
         build(inhalt, TITEL, teile=[('Heft', [1, 2])], out='out', prefix='Thema', fuss='Thema · Modellunternehmen')
 
-Modi: 's' = Schülerfassung (Antworten unsichtbar), 'l' = Lösung (Antworten blau, Monospace).
+Modi: 's' = Schülerfassung (Antworten durch unsichtbare x ersetzt), 'l' = Lösung (Antworten blau, Monospace).
 """
-import os, re, glob
+import os, re, glob, html as _html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, '..', 'assets', 'style.css'), encoding='utf-8').read()
@@ -157,7 +157,29 @@ def _zeilen(html):
         return re.sub(r'(<td[^>]*>)((?:(?!</td>).)*class="a(?: lang)?"(?:(?!</td>).)*)(</td>)', r'\1<div class="zl">\2</div>\3', t, flags=re.S)
     return re.sub(r'<tr>.*?</tr>', tr, html, flags=re.S)
 
+_TAG = re.compile(r'''(<!--.*?-->|</?[a-zA-Z](?:[^>"']|"[^"]*"|'[^']*')*>)''', re.S)
+
+def _verdecken(html):
+    """Schülerfassung: in .a und .at jedes sichtbare Zeichen durch x ersetzen (wie blatt.js im Skill html-arbeitsblatt).
+    Die Lückenschrift ist dicktengleich, die Lücken bleiben also gleich breit, aber die Lösung steht weder im PDF noch im Quelltext."""
+    out, offen, tiefe = [], '', 0
+    for i, s in enumerate(_TAG.split(html)):
+        if i % 2 == 0:
+            out.append(re.sub(r'\S', 'x', _html.unescape(s)) if tiefe else s)
+            continue
+        out.append(s)
+        name = re.match(r'</?([a-zA-Z][\w-]*)', s)
+        name = name.group(1).lower() if name else ''
+        if tiefe:
+            if name == offen and not s.endswith('/>'):
+                tiefe += -1 if s.startswith('</') else 1
+        elif re.search(r'''\sclass=["'](?:[^"']*\s)?at?(?=[\s"'])''', s):
+            offen, tiefe = name, 1
+    return ''.join(out)
+
 def doc(title, body, cls):
+    if cls == 's':
+        body = _verdecken(body)
     return (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title}</title><style>{CSS}</style></head><body class="{cls}">{_zeilen(body)}</body></html>')
 
